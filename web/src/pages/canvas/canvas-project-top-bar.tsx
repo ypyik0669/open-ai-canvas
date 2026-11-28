@@ -1,7 +1,7 @@
 import { workspacePath } from "@/lib/workspace-routes";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router";
-import { Clapperboard, CloudDownload, CopyPlus, Focus, FolderKanban, Home, LayoutGrid, Workflow, LoaderCircle, Menu, PanelsLeftBottom, Pencil, Plus, Redo2, Save, Search, Share2, Trash2, Undo2, Upload } from "lucide-react";
+import { Clapperboard, CloudDownload, CopyPlus, Focus, FolderKanban, Home, LayoutGrid, Workflow, LoaderCircle, Menu, PanelsLeftBottom, Pencil, Plus, Redo2, Save, Search, Share2, Trash2, Undo2, Upload, WalletCards } from "lucide-react";
 import { Button, Dropdown } from "antd";
 import { AntTooltip as Tooltip } from "@/components/ui/base/tooltip/ant-tooltip";
 
@@ -227,7 +227,14 @@ export function CanvasTopBar({ projectHeading, view, onViewChange, onOpenSearch,
                             </Button>
                         </Dropdown>
                     </CanvasTopBarTooltip>
-                    {user && creditsEnabled ? (
+                    {user && import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true" ? (
+                        <CanvasTopBarTooltip label="查看 LibTV 和名创账户余额">
+                            <Link to="/shared-models" className="canvas-topbar-action inline-flex h-9 items-center justify-center gap-2 rounded-lg px-2 text-xs font-medium" style={{ color: theme.node.text }} aria-label="共享积分">
+                                <WalletCards className="size-4" aria-hidden />
+                                <span className="hidden lg:inline">共享积分</span>
+                            </Link>
+                        </CanvasTopBarTooltip>
+                    ) : user && creditsEnabled ? (
                         <CanvasTopBarTooltip label="打开积分中心">
                             <button
                                 type="button"

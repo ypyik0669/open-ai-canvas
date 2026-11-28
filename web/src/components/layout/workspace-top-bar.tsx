@@ -1,4 +1,4 @@
-import { ChevronRight, Coins, PanelLeftClose, PanelLeftOpen, UserPlus } from "lucide-react";
+import { ChevronRight, Coins, PanelLeftClose, PanelLeftOpen, UserPlus, WalletCards } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { currentLocale } from "@/i18n";
@@ -64,7 +64,7 @@ export function WorkspaceTopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen:
                 {import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true" && user ? (
                     <div className="app-workspace-topbar-wallet">
                         <Link className="app-workspace-topbar-credit-pill" to="/shared-models" title="查看 LibTV 和名创账户余额">
-                            <BalanceMark aria-hidden />
+                            <WalletCards aria-hidden />
                             <strong>共享积分</strong>
                         </Link>
                         {creditsEnabled &&
