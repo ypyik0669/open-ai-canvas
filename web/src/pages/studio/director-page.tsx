@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, App, Button, Input, Progress, Select, Spin, Tabs } from "antd";
+import { Alert, App, Button, Drawer, Input, Progress, Select, Spin, Tabs } from "antd";
 import { ArrowRight, Boxes, FileArchive, History, LayoutDashboard, Plus, Send, SlidersHorizontal } from "lucide-react";
 import { PageHeader, WorkspacePage } from "@/components/layout/workspace-page";
 import { modelsFrom, studio, type DirectorSession, type DirectionPlan, type TextPacket } from "@/services/api/studio";
@@ -127,9 +127,24 @@ export default function BriefDirectorPage() {
     const [params] = useSearchParams();
     return <DirectorWorkspace key={JSON.stringify([scope, sessionId, params.get("model")])} id={sessionId} scope={scope} model={params.get("model") || ""} />;
 }
-function DirectorWorkspace({ id, scope, model }: { id: string; scope: string; model: string }) {
+export function FloatingDirector({ open, close, canvasAgent }: { open: boolean; close: () => void; canvasAgent: () => void }) {
+    const scope = useUserStore((s) => s.user?.id) || "";
+    const key = "studio.floating-director." + scope;
+    const [id, setId] = useState(() => readDraft(key));
+    const select = (next: string) => {
+        storeDraft(key, next);
+        setId(next);
+    };
+    return (
+        <Drawer title="创作 Agent" open={open} onClose={close} size="min(960px, 100vw)" extra={<Button onClick={canvasAgent}>画布 Agent</Button>}>
+            <DirectorWorkspace key={id} id={id} scope={scope} model="" onSelect={select} onCanvas={close} />
+        </Drawer>
+    );
+}
+function DirectorWorkspace({ id, scope, model, onSelect, onCanvas }: { id: string; scope: string; model: string; onSelect?: (id: string) => void; onCanvas?: () => void }) {
     const cache = useQueryClient(),
         navigate = useNavigate();
+    const selectSession = (next: string) => (onSelect ? onSelect(next) : navigate(next ? "/director/" + next : "/director"));
     const { modal } = App.useApp();
     const key = ["studio", scope],
         draftKey = "studio.director." + scope + "." + (id || "new");
@@ -168,7 +183,7 @@ function DirectorWorkspace({ id, scope, model }: { id: string; scope: string; mo
             storeDraft(draftKey, "");
             if (alive.current) {
                 setDraft("");
-                if (!id) navigate("/director/" + s.id);
+                if (!id) selectSession(s.id);
             }
         },
     });
@@ -182,7 +197,10 @@ function DirectorWorkspace({ id, scope, model }: { id: string; scope: string; mo
     const publish = useMutation({
         mutationFn: () => studio.canvas(id),
         onSuccess: ({ url }) => {
-            if (alive.current && /^\/canvas\/[\w-]+$/.test(url)) navigate(url);
+            if (alive.current && /^\/canvas\/[\w-]+$/.test(url)) {
+                onCanvas?.();
+                navigate(url);
+            }
         },
     });
     const produce = useMutation({
@@ -219,7 +237,7 @@ function DirectorWorkspace({ id, scope, model }: { id: string; scope: string; mo
     const onSource = (turn: number) => {
         setTab("discussion");
         requestAnimationFrame(() => {
-            const el = document.getElementById("director-turn-" + turn);
+            const el = thread.current?.querySelector<HTMLElement>('[data-director-turn="' + turn + '"]');
             el?.scrollIntoView({ block: "nearest" });
             el?.focus({ preventScroll: true });
         });
@@ -237,10 +255,10 @@ function DirectorWorkspace({ id, scope, model }: { id: string; scope: string; mo
                 <Alert title={sessions.error.message} type="error" />
             ) : history.length ? (
                 history.slice(0, 12).map((s) => (
-                    <Link className="studio-history-link" to={"/director/" + s.id} key={s.id}>
+                    <button type="button" className="studio-history-link" onClick={() => selectSession(s.id)} key={s.id}>
                         <span>{s.title}</span>
                         <ArrowRight size={14} />
-                    </Link>
+                    </button>
                 ))
             ) : (
                 <p className="studio-muted">第一份简报会保存在这里。</p>
@@ -261,12 +279,12 @@ function DirectorWorkspace({ id, scope, model }: { id: string; scope: string; mo
                                 showSearch={{ optionFilterProp: "label" }}
                                 value={id || undefined}
                                 placeholder="打开已有会话"
-                                onChange={(v) => navigate("/director/" + v)}
+                                onChange={selectSession}
                                 options={history.map((s) => ({ value: s.id, label: s.title }))}
                             />
                         )}{" "}
                         {id && (
-                            <Button icon={<Plus size={15} />} onClick={() => navigate("/director")}>
+                            <Button icon={<Plus size={15} />} onClick={() => selectSession("")}>
                                 新会话
                             </Button>
                         )}
@@ -309,7 +327,7 @@ function DirectorWorkspace({ id, scope, model }: { id: string; scope: string; mo
                             {session && tab === "discussion" && (
                                 <div className="studio-thread" role="log" aria-label="导演对话记录" ref={thread}>
                                     {session.messages.map((m, i) => (
-                                        <article className="studio-message" data-role={m.role} key={i} id={m.role === "user" ? "director-turn-" + Math.floor(i / 2) : undefined} tabIndex={-1}>
+                                        <article className="studio-message" data-role={m.role} key={i} data-director-turn={m.role === "user" ? Math.floor(i / 2) : undefined} tabIndex={-1}>
                                             <small>{m.role === "user" ? "需求" : "导演"}</small>
                                             {m.text.length > 1400 ? (
                                                 <details>

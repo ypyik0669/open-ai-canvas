@@ -141,6 +141,7 @@ import { useGlobalAgentStore, type AgentInsertedNode } from "@/stores/use-global
 
 type AgentPanelView = "chat" | "history" | "settings";
 // 素材库弹窗只在用户点「从素材库选择」时加载，不进面板首包。
+const FloatingDirector = lazy(() => import("@/pages/studio/director-page").then((module) => ({ default: module.FloatingDirector })));
 const AgentAssetPickerModal = lazy(() => import("@/components/canvas/asset-picker-modal").then((module) => ({ default: module.AssetPickerModal })));
 /**
  * 输入框草稿的附件：都是画布节点；createdHere 表示由这个输入框新建，移除时可一起从画布删除。
@@ -205,6 +206,8 @@ export const CanvasCloudAgentPanel = memo(function CanvasCloudAgentPanel() {
         if (open && panel) return observeCanvasGestureActive(panel.ownerDocument, (active) => panel.toggleAttribute("data-canvas-busy", active));
     }, [open]);
     const onOpen = useGlobalAgentStore((state) => state.openAgent);
+    const [directorOpen, setDirectorOpen] = useState(false);
+    const [directorLoaded, setDirectorLoaded] = useState(false);
     const onCollapse = useGlobalAgentStore((state) => state.closeAgent);
     const setDocked = useGlobalAgentStore((state) => state.setDocked);
     const dock = useAgentPanelDock();
@@ -2505,7 +2508,33 @@ export const CanvasCloudAgentPanel = memo(function CanvasCloudAgentPanel() {
 
     return (
         <>
-            <AgentLauncher theme={theme} statusColor={statusColor} approvalPending={Boolean(approval)} reducedMotion={Boolean(reducedMotion)} status={status} hidden={open} onOpen={onOpen} />
+            <AgentLauncher
+                theme={theme}
+                statusColor={statusColor}
+                approvalPending={Boolean(approval)}
+                reducedMotion={Boolean(reducedMotion)}
+                status={status}
+                hidden={open || directorOpen}
+                onOpen={() => {
+                    if (import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true" && userId && !busy && !approval) {
+                        setDirectorLoaded(true);
+                        setDirectorOpen(true);
+                    } else onOpen();
+                }}
+            />
+            {directorLoaded && userId && (
+                <Suspense fallback={null}>
+                    <FloatingDirector
+                        key={userId}
+                        open={directorOpen && !open}
+                        close={() => setDirectorOpen(false)}
+                        canvasAgent={() => {
+                            setDirectorOpen(false);
+                            onOpen();
+                        }}
+                    />
+                </Suspense>
+            )}
             <AnimatePresence>
                 {open ? (
                     <motion.aside
