@@ -1,0 +1,29 @@
+name: Framehouse public release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: framehouse-live-main
+  cancel-in-progress: true
+
+jobs:
+  public-workspace:
+    if: github.repository == 'ypyik0669/open-ai-canvas' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for the Mac and verify the public workspace from Windows
+        shell: pwsh
+        run: node deploy/framehouse/check-live.mjs $env:GITHUB_SHA 900
