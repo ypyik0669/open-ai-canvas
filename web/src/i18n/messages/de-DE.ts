@@ -70,6 +70,8 @@ export const deDE: Messages = {
             tasks: "Verlauf",
         },
         pageTitles: {
+            director: "Briefing-Regie",
+            sharedModels: "Gemeinsame Modelle und Guthaben",
             home: "Erstellen",
             projects: "Kurzserien",
             canvas: "Freier Canvas",

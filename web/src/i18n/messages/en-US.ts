@@ -69,6 +69,8 @@ export const enUS: Messages = {
             tasks: "History",
         },
         pageTitles: {
+            director: "Brief director",
+            sharedModels: "Shared models & credits",
             home: "Create",
             projects: "Short dramas",
             canvas: "Canvas",

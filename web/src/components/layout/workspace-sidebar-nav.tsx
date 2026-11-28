@@ -68,10 +68,12 @@ function buildNav(features: FeatureAvailability, t: TFunction, canUseSkills: boo
                 { ...toolItem("create", "/", t), id: "home", title: t("nav.sidebar.home") },
                 { ...toolItem("assets", "/assets", t), title: t("nav.sidebar.assets") },
                 { ...toolItem("canvas", "/canvas", t), title: t("nav.sidebar.canvas") },
-                ...(import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true" ? [
-                    { id: "framehouse-director", title: "长简报导演", icon: FileText, to: "/framehouse/#/director" },
-                    { id: "framehouse-providers", title: "共享模型与积分", icon: Wallet, to: "/framehouse/#/providers" },
-                ] : []),
+                ...(import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true"
+                    ? [
+                          { id: "director", title: t("nav.pageTitles.director"), icon: FileText, to: "/director" },
+                          { id: "shared-models", title: t("nav.pageTitles.sharedModels"), icon: Wallet, to: "/shared-models" },
+                      ]
+                    : []),
                 ...(features.teamsEnabled ? [{ id: "teams", title: "公司与团队", icon: Users, to: "/teams" }] : []),
                 ...(features.shortDramaEnabled ? [{ ...toolItem("projects", "/projects", t), title: t("nav.sidebar.projects") }] : []),
                 ...(features.ecommerceEnabled ? [{ id: "ecommerce", title: t("nav.sidebar.ecommerce"), icon: ShoppingBag, to: "/ecommerce" }] : []),
@@ -269,7 +271,6 @@ function NavItem({
             {linkTo ? (
                 <Link
                     to={linkTo}
-                    reloadDocument={linkTo.startsWith("/framehouse/")}
                     viewTransition
                     aria-current={isActive ? "page" : undefined}
                     className={rowClassName}
@@ -380,7 +381,7 @@ export function WorkspaceSidebarNav({ collapsed, onNavigate, onOpenSearch, onExp
                           ...personalNav.groups[0].items
                               .filter((item) => item.id === "canvas" || item.id === "assets" || (features.creditsEnabled && item.id === "home"))
                               .map((item) => ({ ...item, to: `${base}${item.id === "home" ? "/create" : item.to}` })),
-                          ...personalNav.groups[0].items.filter((item) => item.to?.startsWith("/framehouse/")),
+                          ...personalNav.groups[0].items.filter((item) => item.id === "director" || item.id === "shared-models"),
                           { id: "team-members", title: "成员与邀请", icon: Users, to: `${base}/members` },
                           ...(features.creditsEnabled ? [{ id: "team-wallet", title: "团队积分", icon: Wallet, to: `${base}/wallet` }] : []),
                       ],

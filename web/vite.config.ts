@@ -45,6 +45,7 @@ export default defineConfig({
     },
     build: {
         rolldownOptions: {
+            ...(process.env.VITE_FRAMEHOUSE_WORKSPACE === "true" ? { input: { index: resolve(webDir, "index.html"), studioEntry: resolve(webDir, "studio-entry.html") } } : {}),
             output: {
                 strictExecutionOrder: true,
                 codeSplitting: {

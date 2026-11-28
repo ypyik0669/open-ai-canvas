@@ -71,6 +71,8 @@ export const zhCN = {
             tasks: "历史",
         },
         pageTitles: {
+            director: "长简报导演",
+            sharedModels: "共享模型与积分",
             home: "创作",
             projects: "短剧制作",
             canvas: "自由画布",

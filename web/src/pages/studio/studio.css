@@ -1,0 +1,234 @@
+.studio-page {
+    color: var(--user-ink);
+}
+.studio-page .app-page-header {
+    margin-bottom: 18px;
+}
+.studio-page h2,
+.studio-modal h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 630;
+    color: var(--user-ink);
+}
+.studio-page h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+.studio-page small,
+.studio-muted {
+    color: var(--user-ink-secondary, var(--muted-foreground));
+    font-size: 12px;
+}
+.studio-panel {
+    min-width: 0;
+    border: 1px solid var(--user-border);
+    border-radius: var(--user-radius-panel, 14px);
+    background: var(--user-surface);
+    padding: clamp(16px, 2.2vw, 28px);
+}
+.studio-stack {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    min-width: 0;
+}
+.studio-row,
+.studio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.studio-row {
+    justify-content: space-between;
+}
+.studio-actions .ant-select {
+    max-width: 100%;
+    min-width: 120px;
+}
+.studio-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(255px, 0.85fr);
+    gap: 16px;
+    align-items: start;
+}
+.studio-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.studio-copy {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+    margin: 0;
+    font-size: 14px;
+}
+.studio-copy code,
+.studio-code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+.studio-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-height: clamp(220px, 47dvh, 660px);
+    padding: 2px 5px 8px;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.studio-message {
+    width: fit-content;
+    max-width: 94%;
+    min-width: 0;
+    scroll-margin: 8px;
+}
+.studio-message[data-role="user"] {
+    align-self: flex-end;
+    padding: 10px 14px;
+    background: var(--user-surface-muted);
+    border-radius: var(--user-radius-control, 10px);
+}
+.studio-message small {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+.studio-page details > summary,
+.studio-modal details > summary {
+    cursor: pointer;
+    font-size: 13px;
+    padding: 4px 0;
+}
+.studio-plan-row {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--user-border);
+    display: grid;
+    gap: 3px;
+}
+.studio-plan-row:last-child {
+    border-bottom: 0;
+}
+.studio-history-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 42px;
+    color: inherit;
+    border-bottom: 1px solid var(--user-border);
+}
+.studio-history-link span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.studio-wallet strong {
+    font-size: clamp(24px, 3vw, 34px);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+.studio-wallet strong small {
+    margin-inline-start: 6px;
+    font-size: 13px;
+    font-weight: 400;
+}
+.studio-links a {
+    color: var(--user-accent);
+    font-size: 13px;
+}
+.studio-model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 10px;
+}
+.studio-model {
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 14px;
+}
+.studio-model:hover,
+.studio-history-link:hover {
+    border-color: var(--user-accent);
+}
+.studio-model strong,
+.studio-model small,
+.studio-modal {
+    overflow-wrap: anywhere;
+}
+.studio-model:focus-visible,
+.studio-history-link:focus-visible {
+    outline: 2px solid var(--control-focus-ring);
+    outline-offset: 2px;
+}
+.studio-modal {
+    max-height: 62dvh;
+    overflow-y: auto;
+}
+.studio-modal label,
+.studio-field {
+    display: grid;
+    gap: 5px;
+}
+.studio-modal .ant-select {
+    width: 100%;
+}
+.studio-invite {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: var(--background, #f6f6f7);
+    color: var(--foreground, #191919);
+    font-family: system-ui, sans-serif;
+}
+.studio-invite section {
+    width: min(100%, 420px);
+    padding: 32px;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 18px;
+    background: var(--card, white);
+}
+.studio-invite h1 {
+    margin: 20px 0 8px;
+    font-size: 25px;
+    font-weight: 650;
+}
+.studio-invite p {
+    margin: 0 0 24px;
+    color: var(--muted-foreground, #666);
+    line-height: 1.6;
+}
+.studio-invite form {
+    display: grid;
+    gap: 10px;
+}
+.studio-invite form > button {
+    margin-top: 8px;
+}
+@media (max-width: 850px) {
+    .studio-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 560px) {
+    .studio-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .studio-actions .ant-select {
+        min-width: 0;
+        max-width: min(210px, 100%);
+    }
+    .studio-panel {
+        padding: 14px;
+    }
+}

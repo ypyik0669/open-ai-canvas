@@ -2,6 +2,8 @@ const PAGE_TITLE_KEYS: Record<string, string> = {
     create: "nav.pageTitles.home",
     projects: "nav.pageTitles.projects",
     canvas: "nav.pageTitles.canvas",
+    director: "nav.pageTitles.director",
+    "shared-models": "nav.pageTitles.sharedModels",
     tasks: "nav.pageTitles.tasks",
     assets: "nav.pageTitles.assets",
     skills: "nav.pageTitles.skills",

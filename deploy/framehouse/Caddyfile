@@ -13,7 +13,21 @@ http://studio.psycioxyxs.my:48780 {
     }
     route {
         respond @mutationOutside 403
-        @entry path /join /login /team/login /team/logout /api/auth/logout
+        root * "{$FRAMEHOUSE_CANVAS_DIST}"
+        @entryPage {
+            path /join /login /studio-entry.html
+            method GET HEAD
+        }
+        handle @entryPage {
+            rewrite * /studio-entry.html
+            file_server
+        }
+        @uiAsset {
+            path_regexp uiAsset ^/(?:assets/[^/]+\.(?:js|css|woff2?)|logo\.svg)$
+            method GET HEAD
+        }
+        file_server @uiAsset
+        @entry path /team/login /team/logout /api/auth/logout /api/auth/studio-invite
         reverse_proxy @entry 127.0.0.1:48781 {
             header_up Host studio.psycioxyxs.my
         }
@@ -23,8 +37,19 @@ http://studio.psycioxyxs.my:48780 {
         }
         @private path /team/* /api/admin /api/admin/* /api/auth/register
         respond @private 403
-        redir /framehouse /framehouse/
-        handle_path /framehouse/* {
+        handle_path /framehouse/api/* {
+            rewrite * /api{uri}
+            reverse_proxy 127.0.0.1:48781 {
+                header_up Host studio.psycioxyxs.my
+            }
+        }
+        @studio path /api/studio/*
+        reverse_proxy @studio 127.0.0.1:48781 {
+            header_up Host studio.psycioxyxs.my
+        }
+        @oldFiles path /framehouse/media/* /framehouse/exports/*
+        handle @oldFiles {
+            uri strip_prefix /framehouse
             reverse_proxy 127.0.0.1:48781 {
                 header_up Host studio.psycioxyxs.my
             }
@@ -38,7 +63,6 @@ http://studio.psycioxyxs.my:48780 {
             header_up X-Forwarded-Proto https
             flush_interval -1
         }
-        root * "{$FRAMEHOUSE_CANVAS_DIST}"
         try_files {path} /index.html
         file_server
     }

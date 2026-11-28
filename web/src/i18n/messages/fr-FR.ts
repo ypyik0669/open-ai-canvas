@@ -70,6 +70,8 @@ export const frFR: Messages = {
             tasks: "Hist.",
         },
         pageTitles: {
+            director: "Direction de projet",
+            sharedModels: "Modèles et crédits partagés",
             home: "Créer",
             projects: "Courts métrages",
             canvas: "Canevas libre",

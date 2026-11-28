@@ -5,6 +5,7 @@ import html
 import http.cookies
 import json
 import os
+import re
 import secrets
 import sqlite3
 import time
@@ -30,6 +31,13 @@ def issue(name):
     return value
 
 class Team(Studio):
+    def json(self, value, code=200):
+        if getattr(self, 'native_api', False):
+            error = code >= 400
+            value = {'code': code if error else 0, 'data': None if error else value,
+                     'msg': value.get('error', '') if error else ''}
+        return super().json(value, code)
+
     def log_message(self,*args):pass
     def end_headers(self):
         self.send_header('Referrer-Policy','no-referrer');self.send_header('X-Content-Type-Options','nosniff')
@@ -38,12 +46,13 @@ class Team(Studio):
         raw=LOGIN.encode();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(raw)));self.end_headers()
         if self.command!='HEAD':self.wfile.write(raw)
     def route(self):
+        path=urlsplit(self.path).path
+        self.native_api = path.startswith('/api/studio/') or path == '/api/auth/studio-invite'
         if self.headers.get('Host','').lower()!=HOST:raise Problem('工作室地址无效。',403)
         if self.command not in ('HEAD','GET') and self.headers.get('Origin')!='https://'+HOST:
             raise Problem('请从工作室页面操作。',403)
-        path=urlsplit(self.path).path
         if '%' in path or '..' in path or '//' in path or '\\' in path:raise Problem('无效路径。',400)
-        if path=='/team/login' and self.command=='POST':
+        if path in ('/team/login','/api/auth/studio-invite') and self.command=='POST':
             v=self.payload().get('invite','');v=v if isinstance(v,str) and len(v)<=128 else ''
             token=secrets.token_urlsafe(40)
             with authdb() as db:
@@ -54,7 +63,7 @@ class Team(Studio):
                 db.execute('DELETE FROM invites WHERE hash=?',(digest(v),));db.execute('INSERT INTO sessions VALUES (?,?,?)',(digest(token),r[0],int(time.time())+TTL))
             self.send_response(200);self.send_header('Set-Cookie',f'{COOKIE}={token}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age={TTL}')
             self.send_header('Set-Cookie',f'{canvas_accounts.NATIVE_COOKIE}={native}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={TTL}')
-            self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"ok":true}');return
+            self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"ok":true,"code":0,"data":{"ok":true},"msg":""}');return
         jar=http.cookies.SimpleCookie()
         try:jar.load(self.headers.get('Cookie',''))
         except http.cookies.CookieError:pass
@@ -72,7 +81,22 @@ class Team(Studio):
             with authdb() as db:db.execute('DELETE FROM sessions WHERE hash=?',(key,))
             self.send_response(200)
             for name in (COOKIE,canvas_accounts.NATIVE_COOKIE):self.send_header('Set-Cookie',name+'=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0')
-            self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"ok":true,"data":{}}');return
+            self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"ok":true,"code":0,"data":{},"msg":""}');return
+        if self.native_api:
+            resource = path.removeprefix('/api/studio/')
+            readable = r'(?:director(?:/[\w-]+(?:/download)?)?|jobs/[\w-]+|recipes|providers(?:/(?:model|controls|skills|runs(?:/[\w-]+)?))?)'
+            writable = r'(?:director(?:/[\w-]+/(?:chat|recipe|produce|canvas))?|providers/runs|recipes(?:/[\w-]+/favorite)?)'
+            if not ((self.command == 'GET' and re.fullmatch(readable, resource))
+                    or (self.command == 'POST' and re.fullmatch(writable, resource))):
+                raise Problem('未找到这个工作室操作。',404)
+            native = jar.get(canvas_accounts.NATIVE_COOKIE)
+            if not native:raise Problem('画布会话已过期，请重新登录。',401)
+            session,_ = canvas_accounts.call('/auth/session',cookie=canvas_accounts.NATIVE_COOKIE+'='+native.value)
+            user = session.get('user') or {}
+            expected = self.headers.get('X-Canvas-Expected-User')
+            if user.get('username') != 'fh-'+digest(member[0])[:20] or (expected and user.get('id') != expected):
+                raise Problem('工作室与画布账户不一致，请重新登录。',403)
+            self.path = self.path.replace('/api/studio/', '/api/', 1)
         if path=='/api/settings' or path.startswith(('/api/shutdown','/api/local-model','/api/owner')):raise Problem('仅工作台所有者可管理连接。',403)
         if path in ('/login','/join'):self.send_response(303);self.send_header('Location','/');self.end_headers();return
         # Superclass expects its loopback host. Do this only after origin, host and membership checks.

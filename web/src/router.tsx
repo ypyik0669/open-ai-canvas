@@ -19,6 +19,16 @@ import { teamIdFromPath } from "@/lib/team-query-keys";
 import { workspacePagePath, workspaceTeamId } from "@/lib/workspace-routes";
 
 const AdminPage = preloadableLazy(() => import("@/pages/admin"));
+const BriefDirectorPage = lazy(() => import("@/pages/studio/director-page"));
+const SharedModelsPage = lazy(() => import("@/pages/studio/shared-models-page"));
+
+function StudioBookmark() {
+    const { hash } = useLocation();
+    const [section, id] = hash.replace(/^#\/?/, "").split("/");
+    if (section === "director") return <Navigate replace to={id && /^[\w-]+$/.test(id) ? `/director/${id}` : "/director"} />;
+    const destinations: Record<string, string> = { providers: "/shared-models", skills: "/skills", jobs: "/tasks", assets: "/assets" };
+    return <Navigate replace to={destinations[section] || "/canvas"} />;
+}
 const EcommerceManagementPage = lazyAdminPage(() => import("@/pages/admin/ecommerce-management-page"));
 const EcommerceAgentConfigPage = lazyAdminPage(() => import("@/pages/admin/ecommerce-agent-config-page"));
 const AnalyticsPage = lazyAdminPage(() => import("@/pages/admin/admin-route-pages").then((module) => ({ default: module.AnalyticsPage })));
@@ -161,6 +171,13 @@ const routes: RouteObject[] = [
         errorElement: <RouteErrorPage />,
         children: [
             { path: "/", element: deferred(<CreatePage />) },
+            ...(import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true"
+                ? [
+                      { path: "/director/:sessionId?", element: deferred(<BriefDirectorPage />) },
+                      { path: "/shared-models", element: deferred(<SharedModelsPage />) },
+                      { path: "/framehouse/*", element: <StudioBookmark /> },
+                  ]
+                : []),
             { path: "/create", element: deferred(<CreatePage />) },
             { path: "/ecommerce", element: <RequireAuth>{deferred(<EcommercePage />)}</RequireAuth> },
             {

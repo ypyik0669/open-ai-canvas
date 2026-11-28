@@ -70,6 +70,8 @@ export const jaJP: Messages = {
             tasks: "履歴",
         },
         pageTitles: {
+            director: "企画ディレクター",
+            sharedModels: "共有モデルとクレジット",
             home: "作成",
             projects: "ショートドラマ制作",
             canvas: "フリーキャンバス",
