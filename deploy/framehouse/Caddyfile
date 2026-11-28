@@ -1,0 +1,45 @@
+{
+    admin off
+    auto_https off
+}
+http://studio.psycioxyxs.my:48780 {
+    bind 127.0.0.1
+    header Cache-Control "private, no-store"
+    header Referrer-Policy "same-origin"
+    header X-Content-Type-Options "nosniff"
+    @mutationOutside {
+        not method GET HEAD OPTIONS
+        not header Origin https://studio.psycioxyxs.my
+    }
+    route {
+        respond @mutationOutside 403
+        @entry path /join /login /team/login /team/logout /api/auth/logout
+        reverse_proxy @entry 127.0.0.1:48781 {
+            header_up Host studio.psycioxyxs.my
+        }
+        forward_auth 127.0.0.1:48781 {
+            uri /team/verify
+            header_up Host studio.psycioxyxs.my
+        }
+        @private path /team/* /api/admin /api/admin/* /api/auth/register
+        respond @private 403
+        redir /framehouse /framehouse/
+        handle_path /framehouse/* {
+            reverse_proxy 127.0.0.1:48781 {
+                header_up Host studio.psycioxyxs.my
+            }
+        }
+        @legacy path /art/* /media/* /exports/* /mark.svg
+        reverse_proxy @legacy 127.0.0.1:48781 {
+            header_up Host studio.psycioxyxs.my
+        }
+        @native path /api /api/* /oauth/*
+        reverse_proxy @native 127.0.0.1:48786 {
+            header_up X-Forwarded-Proto https
+            flush_interval -1
+        }
+        root * "{$FRAMEHOUSE_CANVAS_DIST}"
+        try_files {path} /index.html
+        file_server
+    }
+}

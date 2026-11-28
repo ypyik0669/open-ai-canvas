@@ -1,0 +1,154 @@
+{
+  "id": "red-dune",
+  "title": "赤沙回声",
+  "brief": "一名孤独的航天员穿过赤沙，在日落前捕捉到一段来自故乡的信号。",
+  "style": "科幻叙事",
+  "count": 3,
+  "duration": 15,
+  "ratio": "16:9",
+  "shots": [
+    {
+      "id": "red-dune1",
+      "title": "荒原上的环门",
+      "description": "风扫过红色沙丘，地平线上伫立着一座沉默的环门",
+      "camera": "远景 · 缓推",
+      "prompt": "科幻叙事。风扫过红色沙丘，地平线上伫立着一座沉默的环门。远景 · 缓推，保留前后镜的光线方向与质感。",
+      "voiceover": "这里的风，吹了很久。",
+      "assetId": "dune",
+      "duration": 6,
+      "trimStart": 0,
+      "x": 45,
+      "y": 75,
+      "extras": {
+        "scene": "赤沙荒原",
+        "scale": "远景",
+        "action": "风扫过红色沙丘，地平线上伫立着一座沉默的环门",
+        "dialogue": "这里的风，吹了很久。",
+        "sound": "风噪由远及近",
+        "post": "对白字幕后期叠加",
+        "continuity": "落日方向与角色身后的长影固定",
+        "zhKeyframe": "铁锈色沙漠的地平线上立着一道金属环，宇航员很小，影子朝镜头拖长。",
+        "enKeyframe": "A tiny astronaut stands below a monumental metal ring on a rust-red plain, casting a long shadow toward camera.",
+        "zhVideo": "科幻叙事。风扫过红色沙丘，地平线上伫立着一座沉默的环门。远景 · 缓推，保留前后镜的光线方向与质感。",
+        "enVideo": "Wind drives sand across the empty frame. Make a slow push toward the ring, maintaining left-to-right light.",
+        "negative": "避免环门换向、换装、生成文字和突变光线。",
+        "speaker": "航天员",
+        "emotion": "等待",
+        "start": 0,
+        "end": 6
+      }
+    },
+    {
+      "id": "red-dune2",
+      "title": "归航者",
+      "description": "宇航员在悬崖边停下，回望远处的环门",
+      "camera": "中远景 · 固定",
+      "prompt": "科幻叙事。宇航员在悬崖边停下，回望远处的环门。中远景 · 固定，保留前后镜的光线方向与质感。",
+      "voiceover": "直到今天，我听见了回声。",
+      "assetId": "signal",
+      "duration": 5,
+      "trimStart": 0,
+      "x": 335,
+      "y": 147,
+      "extras": {
+        "scene": "赤沙荒原",
+        "scale": "中远景",
+        "action": "宇航员在悬崖边停下，回望远处的环门",
+        "dialogue": "直到今天，我听见了回声。",
+        "sound": "呼吸通过头盔，风声减弱",
+        "post": "对白字幕后期叠加",
+        "continuity": "宇航服磨损、背包装置、环门方向沿用第一镜",
+        "zhKeyframe": "宇航员背对镜头站在山脊，远处的金属环压在肩线下。",
+        "enKeyframe": "Back view of the same astronaut on the ridge, the ring distant and below shoulder level.",
+        "zhVideo": "科幻叙事。宇航员在悬崖边停下，回望远处的环门。中远景 · 固定，保留前后镜的光线方向与质感。",
+        "enVideo": "Hold the camera at shoulder height. The astronaut stops and turns slightly toward the ring.",
+        "negative": "避免环门换向、换装、生成文字和突变光线。",
+        "speaker": "航天员",
+        "emotion": "察觉",
+        "start": 6,
+        "end": 11
+      }
+    },
+    {
+      "id": "red-dune3",
+      "title": "微弱的信号",
+      "description": "手套旋动旧接收器，一颗微弱的信号灯亮起",
+      "camera": "特写 · 缓推",
+      "prompt": "科幻叙事。手套旋动旧接收器，一颗微弱的信号灯亮起。特写 · 缓推，保留前后镜的光线方向与质感。",
+      "voiceover": "收到。",
+      "assetId": "relay",
+      "duration": 4,
+      "trimStart": 0,
+      "x": 625,
+      "y": 75,
+      "extras": {
+        "scene": "接收器近景",
+        "scale": "特写",
+        "action": "手套旋动旧接收器，一颗微弱的信号灯亮起",
+        "dialogue": "收到。",
+        "sound": "旋钮轻响，接通短音",
+        "post": "对白字幕后期叠加",
+        "continuity": "同一副手套，右侧夕照，绿色灯只在接通时亮起",
+        "zhKeyframe": "沙尘覆盖收音机，手套指尖搭在发暗的金属旋钮上。",
+        "enKeyframe": "A worn glove rests on a field radio knob, surrounded by tiny indicator lights and rust-coloured dust.",
+        "zhVideo": "科幻叙事。手套旋动旧接收器，一颗微弱的信号灯亮起。特写 · 缓推，保留前后镜的光线方向与质感。",
+        "enVideo": "Slowly push in. The thumb rotates the radio knob and the green indicator lights up once.",
+        "negative": "避免环门换向、换装、生成文字和突变光线。",
+        "speaker": "航天员",
+        "emotion": "回应",
+        "start": 11,
+        "end": 15
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "red-dune1",
+      "to": "red-dune2"
+    },
+    {
+      "from": "red-dune2",
+      "to": "red-dune3"
+    }
+  ],
+  "steps": [],
+  "audioAssetId": "ambient",
+  "cover": "/art/dune.jpg",
+  "sections": [
+    {
+      "title": "片名与故事",
+      "body": "推荐《赤沙回声》。另选《信号以西》《接收》。独行者停在旧环门前，一台沉默的机器终于发来回声。"
+    },
+    {
+      "title": "人物与连续性",
+      "body": "航天员穿磨损的灰白舱外服，始终背对或侧对镜头。旧电台带有铜色沙尘，唯一绿色信号灯用于收束故事。环门固定在日落侧。"
+    },
+    {
+      "title": "完整剧本",
+      "body": "暮色。风从环门下穿过。远处的航天员停下。\n航天员（低声）「这里的风，吹了很久。」\n背影回望。耳机里一阵短促杂音。\n航天员「直到今天，我听见了回声。」\n手套旋动接收器，指示灯亮起。\n航天员「收到。」"
+    },
+    {
+      "title": "逐镜分镜",
+      "body": "00:00–00:06  环门与沙暴，远景缓推。\n00:06–00:11  航天员停步回望，固定中远景。\n00:11–00:15  收音机旋钮与信号灯，特写。"
+    },
+    {
+      "title": "中英关键帧与视频提示",
+      "body": "三个镜头各有独立的中文、英文关键帧及运动指令。可在逐镜阅读器切换或导出。"
+    },
+    {
+      "title": "配音、字幕与制作流程",
+      "body": "演员先录低声的三句对白，再按六、五、四秒分段。保留风、呼吸和旋钮声。先确定人物参考和环门方位，再制作镜头、编辑声音和叠加字幕。"
+    },
+    {
+      "title": "待确认的素材与事实",
+      "body": "原创科幻练习。确认人物参考图、环境音与目标投放画幅。"
+    },
+    {
+      "title": "交付审查",
+      "body": "时长合计 15 秒。跨镜保持环门方位、宇航服和入射光。字幕跟随发声切入，末镜指示灯只亮一次。"
+    }
+  ],
+  "facts": [
+    "确认发行画幅及所用声音的授权。"
+  ]
+}
