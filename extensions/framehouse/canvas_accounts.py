@@ -22,6 +22,8 @@ def call(path,body=None,cookie='',method=None):
             data=json.load(res)
             return data.get('data',data),jar[NATIVE_COOKIE].value if NATIVE_COOKIE in jar else ''
     except HTTPError as e:
+        if path == '/auth/login' and e.code in (401,403):
+            raise Problem('画布账户无法登录，请联系工作室所有者。',e.code) from None
         try:code=json.load(e).get('error',{});code=code.get('code','') if isinstance(code,dict) else ''
         except (ValueError,AttributeError):code=''
         raise Problem(f'画布服务未受理操作（{e.code} {code}）。',502) from None
@@ -30,6 +32,21 @@ def login(creds):
     result,token=call('/auth/login',creds)
     if not token:raise Problem('画布登录未完成。',502)
     return token
+
+def resume_member(name, token):
+    suffix = hashlib.sha256(name.encode()).hexdigest()[:20]
+    username = 'fh-' + suffix
+    if token:
+        session, _ = call('/auth/session', cookie=NATIVE_COOKIE + '=' + token)
+        user = session.get('user')
+        if user:
+            if user.get('username') != username or user.get('role') != 'user':
+                raise Problem('工作室与画布账户不一致，请使用自己的邀请链接。',403)
+            return token
+    creds = saved('canvas-member-' + suffix)
+    if creds.get('username') != username or not creds.get('password'):
+        raise Problem('找不到已绑定的画布账户，请联系工作室所有者。',403)
+    return login(creds)
 
 def admin_cookie():
     cached=saved('canvas-owner-session')

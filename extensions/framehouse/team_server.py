@@ -10,7 +10,7 @@ import secrets
 import sqlite3
 import time
 import canvas_accounts
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 from server import Studio,LocalServer,initialize,director_service,connectors
 from store import DATA,Problem
 
@@ -31,6 +31,16 @@ def issue(name):
     return value
 
 class Team(Studio):
+    def session_response(self, token, native, remaining):
+        data = b'{"ok":true,"code":0,"data":{"ok":true,"authenticated":true},"msg":""}'
+        self.send_response(200)
+        for name, value in ((COOKIE, token), (canvas_accounts.NATIVE_COOKIE, native)):
+            self.send_header('Set-Cookie', f'{name}={value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={remaining}')
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def json(self, value, code=200):
         if getattr(self, 'native_api', False):
             error = code >= 400
@@ -47,7 +57,7 @@ class Team(Studio):
         if self.command!='HEAD':self.wfile.write(raw)
     def route(self):
         path=urlsplit(self.path).path
-        self.native_api = path.startswith('/api/studio/') or path == '/api/auth/studio-invite'
+        self.native_api = path.startswith('/api/studio/') or path in ('/api/auth/studio-invite', '/api/auth/studio-resume')
         if self.headers.get('Host','').lower()!=HOST:raise Problem('工作室地址无效。',403)
         if self.command not in ('HEAD','GET') and self.headers.get('Origin')!='https://'+HOST:
             raise Problem('请从工作室页面操作。',403)
@@ -61,17 +71,29 @@ class Team(Studio):
                 if not r:raise Problem('邀请码无效或已使用。',403)
                 native=canvas_accounts.member_login(r[0])
                 db.execute('DELETE FROM invites WHERE hash=?',(digest(v),));db.execute('INSERT INTO sessions VALUES (?,?,?)',(digest(token),r[0],int(time.time())+TTL))
-            self.send_response(200);self.send_header('Set-Cookie',f'{COOKIE}={token}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age={TTL}')
-            self.send_header('Set-Cookie',f'{canvas_accounts.NATIVE_COOKIE}={native}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={TTL}')
-            self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"ok":true,"code":0,"data":{"ok":true},"msg":""}');return
+            return self.session_response(token, native, TTL)
         jar=http.cookies.SimpleCookie()
         try:jar.load(self.headers.get('Cookie',''))
         except http.cookies.CookieError:pass
         cookie=jar.get(COOKIE); key=digest(cookie.value) if cookie else ''
-        with authdb() as db:member=db.execute('SELECT name FROM sessions WHERE hash=? AND expires>?',(key,time.time())).fetchone()
+        with authdb() as db:member=db.execute('SELECT name, expires FROM sessions WHERE hash=? AND expires>?',(key,time.time())).fetchone()
+        if path == '/api/auth/studio-resume' and self.command == 'POST':
+            if not member:
+                return self.json({'authenticated': False})
+            native = jar.get(canvas_accounts.NATIVE_COOKIE)
+            restored = canvas_accounts.resume_member(member[0], native.value if native else '')
+            return self.session_response(cookie.value, restored, max(0, member[1] - int(time.time())))
         if not member:
             if path=='/team/verify' and 'text/html' in self.headers.get('Accept',''):
-                self.send_response(303);self.send_header('Location','/join');self.end_headers();return
+                target = self.headers.get('X-Forwarded-Uri', '/canvas')
+                if target.startswith('/api/') or target == '/api':
+                    raise Problem('请使用工作室邀请登录。',401)
+                next_path = (target if len(target) <= 4096 and target.startswith('/')
+                             and not target.startswith('//') and '\\' not in target else '/canvas')
+                self.send_response(303)
+                self.send_header('Location', '/join?' + urlencode({'next': next_path}))
+                self.end_headers()
+                return
             if path in ('/','/join','/login') and self.command in ('GET','HEAD'):return self.login_page()
             raise Problem('请使用工作室邀请登录。',401)
         if path=='/team/verify' and self.command=='GET':return self.json({'ok':True})

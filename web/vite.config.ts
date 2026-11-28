@@ -6,6 +6,7 @@ import { defineConfig } from "vite";
 
 import { startupChunks } from "./build/startup-chunks";
 import { resilientPreload } from "./build/resilient-preload";
+import { studioInvitation } from "./build/studio-invitation";
 
 const webDir = dirname(fileURLToPath(import.meta.url));
 const appVersion = process.env.CANVAS_BUILD_VERSION?.trim() || readFileSync(resolve(webDir, "../VERSION"), "utf8").trim();
@@ -15,7 +16,7 @@ const appChangelog = readFileSync(resolve(webDir, "../CHANGELOG.md"), "utf8");
 const apiProxyTarget = process.env.VITE_API_PROXY_TARGET?.trim() || "http://127.0.0.1:8080";
 
 export default defineConfig({
-    plugins: [react(), resilientPreload(), startupChunks()],
+    plugins: [react(), resilientPreload(), startupChunks(), process.env.VITE_FRAMEHOUSE_WORKSPACE === "true" && studioInvitation(webDir)],
     define: {
         __APP_VERSION__: JSON.stringify(appVersion),
         __APP_CHANGELOG__: JSON.stringify(appChangelog),
@@ -45,7 +46,6 @@ export default defineConfig({
     },
     build: {
         rolldownOptions: {
-            ...(process.env.VITE_FRAMEHOUSE_WORKSPACE === "true" ? { input: { index: resolve(webDir, "index.html"), studioEntry: resolve(webDir, "studio-entry.html") } } : {}),
             output: {
                 strictExecutionOrder: true,
                 codeSplitting: {

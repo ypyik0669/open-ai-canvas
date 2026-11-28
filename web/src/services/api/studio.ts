@@ -25,6 +25,7 @@ const providerPath = root + "/providers";
 const dialogueTimeout = 300_000;
 
 export const studio = {
+    resume: (signal?: AbortSignal) => http.post<{ authenticated: boolean }>("/auth/studio-resume", {}, { session: "public", timeout: 30_000, signal }),
     join: (invite: string) => http.post<{ ok: boolean }>("/auth/studio-invite", { invite }, { session: "public", timeout: 60_000 }),
     sessions: (signal?: AbortSignal) => http.get<SessionSummary[]>(root + "/director", { signal }),
     session: (id: string, signal?: AbortSignal) => http.get<DirectorSession>(sessionPath(id), { signal }),

@@ -15,7 +15,7 @@ http://studio.psycioxyxs.my:48780 {
         respond @mutationOutside 403
         root * "{$FRAMEHOUSE_CANVAS_DIST}"
         @entryPage {
-            path /join /login /studio-entry.html
+            path /join /join/ /login /login/ /studio-entry.html
             method GET HEAD
         }
         handle @entryPage {
@@ -27,7 +27,7 @@ http://studio.psycioxyxs.my:48780 {
             method GET HEAD
         }
         file_server @uiAsset
-        @entry path /team/login /team/logout /api/auth/logout /api/auth/studio-invite
+        @entry path /team/login /team/logout /api/auth/logout /api/auth/studio-invite /api/auth/studio-resume
         reverse_proxy @entry 127.0.0.1:48781 {
             header_up Host studio.psycioxyxs.my
         }

@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 import { getAuthSession, invalidateAuthSessionCache } from "@/services/api/auth";
+import { ApiError } from "@/services/api/request";
+import { studioSignInURL } from "@/lib/studio-navigation";
 import { FullScreenLoader } from "@/components/ui/aceternity/full-screen-loader";
 import { WorkspaceErrorState } from "@/components/layout/workspace-state";
 import { appQueryClient } from "@/lib/query-client";
@@ -44,6 +46,10 @@ export function AuthSessionHydrator({ children }: { children: ReactNode }) {
                 phase = "workspace";
                 if (!isCurrent()) return;
                 assertCurrentUserSession(session, true);
+                if (import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true" && !payload.user) {
+                    window.location.replace(studioSignInURL(window.location));
+                    return;
+                }
                 recordDiagnosticEvent({
                     category: "navigation",
                     level: "info",
@@ -67,6 +73,10 @@ export function AuthSessionHydrator({ children }: { children: ReactNode }) {
                 if (payload.user) preloadWorkspaceRoute(window.location.pathname);
             } catch (error) {
                 if (isCurrent() && !(error instanceof DOMException && error.name === "AbortError")) {
+                    if (import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true" && phase === "session" && error instanceof ApiError && error.status === 401) {
+                        window.location.replace(studioSignInURL(window.location));
+                        return;
+                    }
                     const failure = error instanceof PageResourceError ? error : phase;
                     setRecoveryFailed(failure);
                     recordDiagnosticEvent({

@@ -20,6 +20,6 @@
 | 导演和账户服务 | `extensions/framehouse/team_server.py` 监听 `127.0.0.1:48781`。`FRAMEHOUSE_DATA` 指向专用团队目录，`FRAMEHOUSE_PROVIDER_DIR` 指向仅宿主账户可读的授权目录 |
 | 公网入口 | 本目录 Caddyfile 监听回环 48780。邀请页和用于渲染页面的编译资源可公开读取；工作区、媒体和业务 API 使用成员会话。Cloudflare Tunnel 将工作室域名转到该端口 |
 
-构建后同时部署 `dist/index.html`、`dist/studio-entry.html` 和对应的静态资源。`/api/studio/` 由团队服务检查成员和原版账户的一致性后处理。`/api/auth/studio-invite` 使用一次性邀请登录，其他画布、Agent、技能库请求仍由原版后端处理。更新程序时保留团队数据库、画布数据库、模型安装目录和授权目录。
+构建会独立打包工作区和公开邀请页。部署时同时更新 `dist/index.html`、`dist/studio-entry.html` 和对应的静态资源。`/api/studio/` 由团队服务检查成员和原版账户的一致性后处理。`/api/auth/studio-invite` 使用一次性邀请登录。从聊天链接回访时，邀请页通过同源的 `POST /api/auth/studio-resume` 检查团队会话，在有效期内恢复已绑定成员的画布登录并返回原页面。已撤销或过期的成员会话需要新邀请。其他画布、Agent、技能库请求仍由原版后端处理。更新程序时保留团队数据库、画布数据库、模型安装目录和授权目录。
 
 本次部署通过 macOS 用户 LaunchAgent 保持运行。宿主 Mac 需要保持开机、联网及用户登录。新设备使用独立的管理员、OAuth 授权和名创设备接入。首次原版管理员通过回环服务创建，成员通过工作室邀请建立普通账户。所有者可在宿主机使用「团队邀请.command」发新邀请或撤销既有会话。源码包中不包含部署密钥、账号数据库、成员邀请或本机模型权重。
