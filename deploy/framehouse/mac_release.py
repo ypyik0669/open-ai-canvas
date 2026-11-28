@@ -115,7 +115,7 @@ def build(stage, previous, revision, changed):
         env=dict(env, FRAMEHOUSE_CANVAS_DIST=str(stage / "web")))
 
 
-def http(port, path):
+def local_get(port, path):
     conn = http.client.HTTPConnection("127.0.0.1", port, timeout=3)
     try:
         conn.request("GET", path, headers={"Host": HOST, "Accept": "application/json"})
@@ -129,10 +129,10 @@ def healthy(revision):
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
         try:
-            ready, raw = http(48786, "/api/health/ready")
-            team, _ = http(48781, "/api/studio/director")
-            entry, page = http(48780, "/join")
-            marker, version = http(48780, "/studio-version.json")
+            ready, raw = local_get(48786, "/api/health/ready")
+            team, _ = local_get(48781, "/api/studio/director")
+            entry, page = local_get(48780, "/join")
+            marker, version = local_get(48780, "/studio-version.json")
             if (ready == 200 and json.loads(raw)["data"]["ready"] and team == 401
                     and entry == 200 and b"/assets/studioEntry-" in page and marker == 200
                     and json.loads(version)["commit"] == revision):
@@ -145,7 +145,7 @@ def healthy(revision):
 
 def active_jobs(changed):
     if "canvas" in changed:
-        _, body = http(48786, "/api/health/ready")
+        _, body = local_get(48786, "/api/health/ready")
         if json.loads(body)["data"].get("activeWorkerTasks"):
             return True
         path = BASE / "canvas-data/open_ai_canvas.db"

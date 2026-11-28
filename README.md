@@ -7,7 +7,8 @@
 <p align="center">让一个故事，从文字走向银幕</p>
 
 <p align="center">
-  <a href="https://github.com/ddcat-ai/open-ai-canvas">GitHub</a> ·
+  <a href="https://github.com/ypyik0669/open-ai-canvas">Framehouse 仓库</a> ·
+  <a href="https://github.com/ddcat-ai/open-ai-canvas">影策上游</a> ·
   <a href="docs/content/docs/overview/features.mdx">功能</a> ·
   <a href="docs/content/docs/overview/quick-start.mdx">文档</a> ·
   <a href="SECURITY.md">安全策略</a>
@@ -27,7 +28,7 @@
 > 项目仍在快速开发，数据结构和外部接口可能调整。默认适合个人、本地或可信环境部署；未经安全配置，不要直接作为公网多人服务使用。
 
 
-[Framehouse 团队版使用与部署](deploy/framehouse/README.md)
+[打开 Framehouse 团队工作室](https://studio.psycioxyxs.my/canvas) · [在 Windows 修改和发布](deploy/framehouse/跨设备维护.md) · [团队版使用与部署](deploy/framehouse/README.md)
 
 ## 下个版本：影策世界引擎（内测中）
 
@@ -169,7 +170,7 @@
 ### 宿主机启动
 
 ```bash
-git clone https://github.com/ddcat-ai/open-ai-canvas.git
+git clone https://github.com/ypyik0669/open-ai-canvas.git
 cd open-ai-canvas
 
 # 使用 Git 忽略的目录保存本地开发数据和缓存

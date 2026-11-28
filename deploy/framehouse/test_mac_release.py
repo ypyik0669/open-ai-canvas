@@ -1,6 +1,8 @@
 import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Thread
 import unittest
 from unittest.mock import patch
 
@@ -50,6 +52,23 @@ class ReleaseTests(unittest.TestCase):
         release.clone_tree(old, new)
         updater.write_json(new / "studio-version.json", {"commit": "second"})
         self.assertEqual(json.loads((old / "studio-version.json").read_text())["commit"], "first")
+
+    def test_readiness_uses_real_http_and_configured_host(self):
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                valid = self.path == "/api/health/ready" and self.headers["Host"] == release.HOST
+                self.send_response(200 if valid else 400)
+                self.end_headers()
+                self.wfile.write(b"ready")
+
+            def log_message(self, *args):
+                pass
+
+        with HTTPServer(("127.0.0.1", 0), Handler) as server:
+            thread = Thread(target=server.handle_request, daemon=True)
+            thread.start()
+            self.assertEqual(release.local_get(server.server_port, "/api/health/ready"), (200, b"ready"))
+            thread.join(5)
 
     def test_python_working_directory_survives_multiple_documentation_releases(self):
         key = "5" * 64
