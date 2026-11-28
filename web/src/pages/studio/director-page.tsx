@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, App, Button, Drawer, Input, Progress, Select, Spin, Tabs } from "antd";
-import { ArrowRight, Boxes, FileArchive, History, LayoutDashboard, Plus, Send, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, FileArchive, History, LayoutDashboard, Plus, Send, SlidersHorizontal } from "lucide-react";
 import { PageHeader, WorkspacePage } from "@/components/layout/workspace-page";
 import { modelsFrom, studio, type DirectorSession, type DirectionPlan, type TextPacket } from "@/services/api/studio";
 import { useUserStore } from "@/stores/use-user-store";
@@ -136,9 +136,26 @@ export function FloatingDirector({ open, close, canvasAgent }: { open: boolean; 
         setId(next);
     };
     return (
-        <Drawer title="创作 Agent" open={open} onClose={close} size="min(960px, 100vw)" extra={<Button onClick={canvasAgent}>画布 Agent</Button>}>
+        <Drawer title="创作 Agent" open={open} onClose={close} size="min(680px, 100vw)" classNames={{ body: "director-drawer-body" }} extra={<Button onClick={canvasAgent}>画布 Agent</Button>}>
             <DirectorWorkspace key={id} id={id} scope={scope} model="" onSelect={select} onCanvas={close} />
         </Drawer>
+    );
+}
+export function HomeDirector() {
+    const scope = useUserStore((s) => s.user?.id) || "";
+    const key = "studio.floating-director." + scope;
+    const [id, setId] = useState(() => readDraft(key));
+    return (
+        <DirectorWorkspace
+            key={id}
+            id={id}
+            scope={scope}
+            model=""
+            onSelect={(next) => {
+                storeDraft(key, next);
+                setId(next);
+            }}
+        />
     );
 }
 function DirectorWorkspace({ id, scope, model, onSelect, onCanvas }: { id: string; scope: string; model: string; onSelect?: (id: string) => void; onCanvas?: () => void }) {
@@ -266,10 +283,10 @@ function DirectorWorkspace({ id, scope, model, onSelect, onCanvas }: { id: strin
         </section>
     );
     return (
-        <WorkspacePage className="studio-page">
+        <WorkspacePage className={"studio-page director-space " + (session ? "has-session" : "new-session")}>
             <PageHeader
-                title="长简报导演"
-                description={session?.title || "粘贴完整需求，在同一段对话里调整要求和技能。"}
+                title={session ? "导演对话" : "和导演聊聊你的创作"}
+                description={session?.title || "贴入完整简报，随时补充或修改制作要求。"}
                 actions={
                     <div className="studio-actions">
                         {!!history.length && (
@@ -322,7 +339,7 @@ function DirectorWorkspace({ id, scope, model, onSelect, onCanvas }: { id: strin
                                     ]}
                                 />
                             ) : (
-                                <h2>新的创作简报</h2>
+                                <h2 className="sr-only">新的创作简报</h2>
                             )}
                             {session && tab === "discussion" && (
                                 <div className="studio-thread" role="log" aria-label="导演对话记录" ref={thread}>
@@ -351,7 +368,7 @@ function DirectorWorkspace({ id, scope, model, onSelect, onCanvas }: { id: strin
                                 >
                                     <Input.TextArea
                                         aria-label={id ? "补充或修改要求" : "完整创作简报"}
-                                        placeholder={id ? "告诉导演要改什么，或询问当前要求…" : "把老板交给你的需求粘贴在这里…"}
+                                        placeholder={id ? "告诉导演要改什么，或询问当前要求…" : "粘贴创作需求，或从一句想法开始…"}
                                         value={draft}
                                         onChange={(e) => changeDraft(e.target.value)}
                                         onKeyDown={(e) => {
@@ -361,7 +378,7 @@ function DirectorWorkspace({ id, scope, model, onSelect, onCanvas }: { id: strin
                                             }
                                         }}
                                         maxLength={limit}
-                                        autoSize={{ minRows: id ? 3 : 8, maxRows: 15 }}
+                                        autoSize={{ minRows: id ? 3 : 4, maxRows: 15 }}
                                         readOnly={send.isPending}
                                         showCount
                                     />
@@ -424,15 +441,12 @@ function DirectorWorkspace({ id, scope, model, onSelect, onCanvas }: { id: strin
                     {session ? (
                         <WorkOrder plan={session.plan} onSource={onSource} />
                     ) : (
-                        <div className="studio-stack">
+                        <details className="director-history">
+                            <summary>
+                                <History size={15} /> 最近会话 · {history.length}
+                            </summary>
                             {recent}
-                            <section className="studio-panel studio-row">
-                                <h2>导演技能库</h2>
-                                <Button icon={<Boxes size={15} />} disabled={!recipes.data} onClick={() => setShowRecipes(true)}>
-                                    查看技能
-                                </Button>
-                            </section>
-                        </div>
+                        </details>
                     )}
                 </div>
             )}

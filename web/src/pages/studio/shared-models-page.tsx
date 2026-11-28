@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, Input, Modal, Pagination, Select, Spin, Tabs } from "antd";
 import { ArrowUpRight, RefreshCw, Search } from "lucide-react";
@@ -58,8 +58,8 @@ function ModelDetails({ model, scope, onCompose, onClose }: { model: StudioModel
         </Modal>
     );
 }
-function RunComposer({ target, scope, onClose, onSubmitted }: { target: Target; scope: string; onClose: () => void; onSubmitted: (run: CloudRun) => void }) {
-    const [prompt, setPrompt] = useState("");
+export function RunComposer({ target, scope, onClose, onSubmitted, initialPrompt = "" }: { initialPrompt?: string; target: Target; scope: string; onClose: () => void; onSubmitted: (run: CloudRun) => void }) {
+    const [prompt, setPrompt] = useState(initialPrompt);
     const [params, setParams] = useState<Record<string, unknown>>({});
     const request = useRef({ signature: "", id: "" });
     const controls = useQuery({ queryKey: ["studio", scope, "controls", target.source, target.id], queryFn: ({ signal }) => studio.controls(target.source, target.id, signal), enabled: target.kind !== "agent", retry: false });
@@ -217,7 +217,8 @@ function Runs({ scope, onContinue }: { scope: string; onContinue: (id: string) =
 export default function SharedModelsPage() {
     const scope = useUserStore((s) => s.user?.id) || "";
     const cache = useQueryClient();
-    const [tab, setTab] = useState("models");
+    const [params] = useSearchParams();
+    const [tab, setTab] = useState(params.get("tab") === "runs" ? "runs" : "models");
     const [search, setSearch] = useState("");
     const [vendor, setVendor] = useState("");
     const [kind, setKind] = useState("");

@@ -101,6 +101,9 @@ import { useCreationConversationRoute } from "./use-creation-conversation-route"
 import { creationVideoConfig, creationVideoSettings } from "./creation-generation-config";
 import { trackSiteTrafficAction } from "@/services/site-traffic";
 
+const FramehouseDirector = lazy(() => import("@/pages/studio/director-page").then((m) => ({ default: m.HomeDirector })));
+const SharedComposer = lazy(() => import("@/pages/studio/shared-home").then((m) => ({ default: m.SharedComposer })));
+const SharedBalances = lazy(() => import("@/pages/studio/shared-home").then((m) => ({ default: m.SharedBalances })));
 const AssetLibraryPickerModal = lazy(() => import("@/components/assets/asset-library-picker-modal").then((module) => ({ default: module.AssetLibraryPickerModal })));
 const InspirationHall = lazy(() => import("@/pages/inspirations"));
 const loadCreationRuntime = () => import("./creation-runtime");
@@ -145,6 +148,7 @@ function writeComposerPref(key: string, value: boolean) {
 
 export default function CreatePage() {
     const { t } = useTranslation();
+    const [nativeComposer, setNativeComposer] = useState(false);
     const [agentMode, setAgentMode] = useState(false);
     const { message: toast, modal } = App.useApp();
     const navigate = useNavigate();
@@ -168,6 +172,7 @@ export default function CreatePage() {
     const assets = useAssetStore((state) => state.assets);
     const addAsset = useAssetStore((state) => state.addAsset);
     const userId = useUserStore((state) => state.user?.id || null);
+    const sharedHome = import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true" && !!userId && !workspaceTeamId;
     const userSessionHydrated = useUserStore((state) => state.hydrated);
     // 一次可选张数按账号同时任务数，硬上限仍为 15；每张图仍拆成独立任务提交。
     const imageBatchLimit = Math.min(15, useGenerationBatchLimit());
@@ -1758,10 +1763,45 @@ export default function CreatePage() {
                                         }}
                                     >
                                         {agentMode ? (
-                                            <CreationAgentEntry />
+                                            sharedHome ? (
+                                                <Suspense fallback={null}>
+                                                    <FramehouseDirector key={userId} />
+                                                </Suspense>
+                                            ) : (
+                                                <CreationAgentEntry />
+                                            )
                                         ) : (
                                             <div className="creation-empty-composer">
-                                                <CreationComposer {...composerProps} variant="empty" />
+                                                {sharedHome && !nativeComposer && !composerProps.attachments.length && !composerProps.references.some((r) => r.active) ? (
+                                                    <Suspense fallback={null}>
+                                                        <SharedComposer
+                                                            key={userId + mode}
+                                                            mode={mode}
+                                                            prompt={prompt}
+                                                            onPrompt={setPrompt}
+                                                            native={() => setNativeComposer(true)}
+                                                            onSession={(id) => {
+                                                                sessionStorage.setItem("studio.floating-director." + userId, id);
+                                                                setAgentMode(true);
+                                                            }}
+                                                        />
+                                                    </Suspense>
+                                                ) : (
+                                                    <>
+                                                        {sharedHome && (
+                                                            <button
+                                                                className="creation-chat-control"
+                                                                onClick={() => {
+                                                                    if (!composerProps.attachments.length && !composerProps.references.some((r) => r.active)) setNativeComposer(false);
+                                                                }}
+                                                                disabled={!!composerProps.attachments.length || composerProps.references.some((r) => r.active)}
+                                                            >
+                                                                共享账户模型
+                                                            </button>
+                                                        )}
+                                                        <CreationComposer {...composerProps} variant="empty" />
+                                                    </>
+                                                )}
                                             </div>
                                         )}
                                     </CreationModeCard>
@@ -1778,7 +1818,13 @@ export default function CreatePage() {
                                     />
                                 )}
                             </section>
-                            {!workspaceTeamId && <PersonalSpaceCreditOverview />}
+                            {sharedHome ? (
+                                <Suspense fallback={null}>
+                                    <SharedBalances />
+                                </Suspense>
+                            ) : (
+                                !workspaceTeamId && <PersonalSpaceCreditOverview />
+                            )}
                             <CreationRecentCanvases onRequireLogin={() => openAuth()} />
                             <Suspense
                                 fallback={

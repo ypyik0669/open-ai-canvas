@@ -1,3 +1,4 @@
+import { SharedBalances } from "@/pages/studio/shared-home";
 import { ChevronRight, Coins, PanelLeftClose, PanelLeftOpen, UserPlus, WalletCards } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -65,7 +66,7 @@ export function WorkspaceTopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen:
                     <div className="app-workspace-topbar-wallet">
                         <Link className="app-workspace-topbar-credit-pill" to="/shared-models" title="查看 LibTV 和名创账户余额">
                             <WalletCards aria-hidden />
-                            <strong>共享积分</strong>
+                            <SharedBalances compact />
                         </Link>
                         {creditsEnabled &&
                             (teamId ? (
