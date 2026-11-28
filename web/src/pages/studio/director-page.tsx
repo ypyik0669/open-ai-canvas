@@ -43,7 +43,7 @@ function WorkOrder({ plan, onSource }: { plan: DirectionPlan; onSource: (turn: n
         </details>
     );
     return (
-        <aside className="studio-panel studio-stack">
+        <aside className="studio-panel studio-stack" id="director-work-order" tabIndex={-1} aria-label="会话工作单">
             <div className="studio-row">
                 <h2>会话工作单</h2>
                 <small>{plan.turnCount} 次补充</small>
@@ -283,6 +283,19 @@ function DirectorWorkspace({ id, scope, model }: { id: string; scope: string; mo
                         <section className="studio-panel studio-stack">
                             {session ? (
                                 <Tabs
+                                    tabBarExtraContent={
+                                        <Button
+                                            className="studio-plan-shortcut"
+                                            size="small"
+                                            onClick={() => {
+                                                const panel = document.getElementById("director-work-order");
+                                                panel?.scrollIntoView({ block: "start" });
+                                                panel?.focus({ preventScroll: true });
+                                            }}
+                                        >
+                                            查看工作单
+                                        </Button>
+                                    }
                                     activeKey={tab}
                                     onChange={setTab}
                                     items={[

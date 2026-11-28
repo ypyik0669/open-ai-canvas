@@ -61,32 +61,51 @@ export function WorkspaceTopBar({ sidebarOpen, onToggleSidebar }: { sidebarOpen:
             </nav>
             <WorkspaceTopBarExtensionSlot />
             <div className="app-workspace-topbar-actions">
-                {creditsEnabled && (
+                {import.meta.env.VITE_FRAMEHOUSE_WORKSPACE === "true" && user ? (
                     <div className="app-workspace-topbar-wallet">
-                        {teamsEnabled && user ? (
-                            <button type="button" className="app-workspace-topbar-credit-pill space-credit-pill" aria-haspopup="dialog" aria-label={spaceLabel} title={spaceLabel} onClick={openSpaceDirectory}>
-                                <BalanceMark aria-hidden />
-                                <span>{spaceTitle}</span>
-                                <strong>{spaceBalance}</strong>
-                                {teamTotal && <small>{teamTotal}</small>}
-                            </button>
-                        ) : (
-                            <button type="button" className="app-workspace-topbar-credit-pill" aria-label={t("shell.openWallet", { balance })} onClick={() => openWorkspaceWallet()}>
-                                <BalanceMark aria-hidden />
-                                <span>{t("shell.credits")}</span>
-                                <strong>{balance}</strong>
-                            </button>
-                        )}
-                        {teamsEnabled && teamId ? (
-                            <Link className="app-workspace-topbar-topup" to={`/teams/${encodeURIComponent(teamId)}/wallet`}>
-                                查看额度
-                            </Link>
-                        ) : (
-                            <button type="button" className="app-workspace-topbar-topup" onClick={() => openWorkspaceWallet({ tab: "topup", category: "credits" })}>
-                                {t("account.wallet.tabTopup")}
-                            </button>
-                        )}
+                        <Link className="app-workspace-topbar-credit-pill" to="/shared-models" title="查看 LibTV 和名创账户余额">
+                            <BalanceMark aria-hidden />
+                            <strong>共享积分</strong>
+                        </Link>
+                        {creditsEnabled &&
+                            (teamId ? (
+                                <Link className="app-workspace-topbar-topup" to={`/teams/${encodeURIComponent(teamId)}/wallet`}>
+                                    站内钱包
+                                </Link>
+                            ) : (
+                                <button type="button" className="app-workspace-topbar-topup" onClick={() => openWorkspaceWallet()}>
+                                    站内钱包
+                                </button>
+                            ))}
                     </div>
+                ) : (
+                    creditsEnabled && (
+                        <div className="app-workspace-topbar-wallet">
+                            {teamsEnabled && user ? (
+                                <button type="button" className="app-workspace-topbar-credit-pill space-credit-pill" aria-haspopup="dialog" aria-label={spaceLabel} title={spaceLabel} onClick={openSpaceDirectory}>
+                                    <BalanceMark aria-hidden />
+                                    <span>{spaceTitle}</span>
+                                    <strong>{spaceBalance}</strong>
+                                    {teamTotal && <small>{teamTotal}</small>}
+                                </button>
+                            ) : (
+                                <button type="button" className="app-workspace-topbar-credit-pill" aria-label={t("shell.openWallet", { balance })} onClick={() => openWorkspaceWallet()}>
+                                    <BalanceMark aria-hidden />
+                                    <span>{t("shell.credits")}</span>
+                                    <strong>{balance}</strong>
+                                </button>
+                            )}
+                            {teamsEnabled && teamId ? (
+                                <Link className="app-workspace-topbar-topup" to={`/teams/${encodeURIComponent(teamId)}/wallet`}>
+                                    查看额度
+                                </Link>
+                            ) : (
+                                <button type="button" className="app-workspace-topbar-topup" onClick={() => openWorkspaceWallet({ tab: "topup", category: "credits" })}>
+                                    {t("account.wallet.tabTopup")}
+                                </button>
+                            )}
+                        </div>
+                    )
                 )}
                 <div className="app-workspace-topbar-utilities">
                     <LanguageMenu />

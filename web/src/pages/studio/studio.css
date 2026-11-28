@@ -1,6 +1,14 @@
 .studio-page {
     color: var(--user-ink);
 }
+.studio-page .studio-plan-shortcut {
+    display: none;
+}
+@media (max-width: 850px) {
+    .studio-page .studio-plan-shortcut {
+        display: inline-flex;
+    }
+}
 .studio-page .app-page-header {
     margin-bottom: 18px;
 }
