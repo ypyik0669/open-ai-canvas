@@ -31,6 +31,12 @@ def skills(current):
 
 
 class DirectorStateTests(unittest.TestCase):
+    def test_duration_in_combined_conversational_specs(self):
+        brief = "做一个60秒9:16竖屏工业品牌广告"
+        change = "正式改成38秒、16:9横屏的纪实人物访谈，取消广告和竖屏"
+        self.assertEqual(values(plan(brief, [change]))["片长"], "38 秒")
+        self.assertNotIn("片长", values(plan("开头改成4秒、最后留白")))
+
     def test_adopted_specs_outlast_hypothetical_and_reach_writer(self):
         brief = "音乐 MV、动画、品牌广告。片长60秒，竖屏 9:16。"
         turns = [

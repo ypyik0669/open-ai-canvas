@@ -141,7 +141,10 @@ def _fields(line, turn):
         found.append(_entry("画幅", v, line, turn))
     if re.search(
         r"片长|总时长|成片时长|(?:^|最终)时长|duration", line, re.I
-    ) or re.fullmatch(r"(?:改成|改为|缩到|缩至|延长到)?\s*" + D, line, re.I):
+    ) or re.match(
+        r"^(?:(?:请|正式)?(?:改成|改为|缩到|缩至|延长到)|(?:做|制作|拍摄)(?:一个|一条|一部))?\s*"
+        + D + r"(?=$|[、\s]|\d+[:：]|横屏|竖屏|的|广告|短片)", line, re.I
+    ):
         n, source = duration_for(final)
         if not source.startswith("简报未指定") and not NEG.search(final):
             found.append(_entry("片长", f"{n:g} 秒", line, turn))
