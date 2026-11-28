@@ -1,0 +1,93 @@
+{
+  "checked": "2026-11-28",
+  "autoclipCommit": "d840e67d2ce43b18c7a31e238bf18e105fe4e69a",
+  "autoclipVersion": "1.6.2",
+  "status": "completed",
+  "model": "framehouse-qwen2.5-1.5b @ 127.0.0.1",
+  "source": "25 秒合成参考视频，加 4 段中文 SRT，平台 douyin",
+  "inputSha256": "afbc9a076e85b930f9220db64c1634bc4249bd604b611b5151c903fdbf960263",
+  "srtSha256": "1eb9fe406459cc7450412dd0e5dfb073e4a88f7a7e92584af0f2e04e0ee7329f",
+  "outputCount": 2,
+  "outputs": [
+    {
+      "status": "completed",
+      "platform": "douyin",
+      "probe": {
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "14.354667"
+        }
+      },
+      "videoBytes": 1743688,
+      "videoSha256": "59161f1eeb7d1709bc0f43bba76d50b5f6f4bc43e6035dfb98410dd95d429f32",
+      "coverBytes": 208813,
+      "coverSha256": "3d359ebe30d3aaee99fc8f2a5697203e1445cf2e1c6372ded62a0d3401c31af9",
+      "kitSha256": "fe61c9a41bbf592c6ec4fd32688018563783ed3b986a8c64cced52e7b3932ab2",
+      "kitMembers": [
+        {
+          "file": "为什么一个动作能改变整部片的节奏？.mp4",
+          "bytes": 1743688
+        },
+        {
+          "file": "为什么一个动作能改变整部片的节奏？ 封面.jpg",
+          "bytes": 208813
+        },
+        {
+          "file": "为什么一个动作能改变整部片的节奏？ 发布文案.txt",
+          "bytes": 151
+        }
+      ]
+    },
+    {
+      "status": "completed",
+      "platform": "douyin",
+      "probe": {
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1080,
+            "height": 1920
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "13.954667"
+        }
+      },
+      "videoBytes": 1782649,
+      "videoSha256": "492abcc64ccdcc647293f84a8ac01714bc96df6645584549e63abb3fc2aef875",
+      "coverBytes": 284808,
+      "coverSha256": "9df80e33e62f1615fa71e80dd8653c895c9272ce202b45b0601a990de6dd0f51",
+      "kitSha256": "29bcd1a6c99b235df314a269aa4880fe2c608e0c75e0cd27d6d505ac1a3f37b4",
+      "kitMembers": [
+        {
+          "file": "当主体停住，固定机位把关注点从动作移到反应。.mp4",
+          "bytes": 1782649
+        },
+        {
+          "file": "当主体停住，固定机位把关注点从动作移到反应。 封面.jpg",
+          "bytes": 284808
+        },
+        {
+          "file": "当主体停住，固定机位把关注点从动作移到反应。 发布文案.txt",
+          "bytes": 253
+        }
+      ]
+    }
+  ]
+}

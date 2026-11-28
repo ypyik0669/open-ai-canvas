@@ -1,0 +1,67 @@
+{
+  "assetUploadHTTP": 201,
+  "submissionHTTP": 202,
+  "states": [
+    "queued",
+    "running",
+    "done"
+  ],
+  "downloadHTTP": 200,
+  "downloadBytes": 7762679,
+  "sha256": "a240e5d73309666f3e40e36512affb652d84d9d5288a8006853631283b24a6ae",
+  "manifest": {
+    "project": "5ff06b3d-d6e7-4a4b-a27b-bdeb15d2a691",
+    "platform": "douyin",
+    "status": "completed",
+    "files": [
+      "01/5a6a8cacaf3643caaa0d78252283d07d.mp4",
+      "01/ce2cd79c2db445d4a325a0cf5d41ca2c-f26cc0679b0b01f0.zip",
+      "02/0b7c186e7e2f440cad2170323ea1ef92.mp4",
+      "02/0c4808d0719d4d3291263e37a06d4780-373511e3363bba5f.zip"
+    ]
+  },
+  "codecs": [
+    {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "14.354667"
+      }
+    },
+    {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "13.954667"
+      }
+    }
+  ],
+  "nestedPublishKits": 2,
+  "zipMembers": [
+    "01/5a6a8cacaf3643caaa0d78252283d07d.mp4",
+    "01/ce2cd79c2db445d4a325a0cf5d41ca2c-f26cc0679b0b01f0.zip",
+    "02/0b7c186e7e2f440cad2170323ea1ef92.mp4",
+    "02/0c4808d0719d4d3291263e37a06d4780-373511e3363bba5f.zip",
+    "manifest.json"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "test": "同题文字对照",
+  "browser": "Google Chrome",
+  "briefLength": 2459,
+  "libtvFinal": {
+    "duration": 38,
+    "ratio": "16:9",
+    "code": "青栎",
+    "reportedSkill": "libtv/basic-video-production",
+    "mode": "手动生成"
+  },
+  "localTurns": [
+    {
+      "round": 2,
+      "requirements": {
+        "画幅": "16:9",
+        "片长": "45 秒",
+        "展签代号": "灰桐",
+        "场地名": "松桥资料室"
+      },
+      "selected": [
+        {
+          "name": "纪实人物短片",
+          "source": "方向改成纪实访谈",
+          "userMessage": 1
+        },
+        {
+          "name": "混剪与声音设计",
+          "source": "保留环境声和双语字幕",
+          "userMessage": 1
+        }
+      ],
+      "reply": "已更新工作单，画幅为16:9、片长为45 秒。\n已加入纪实人物短片、混剪与声音设计。\n已移除剧情 TVC 广告片、动画与游戏短片、音乐 MV 导演、竖屏口播与店铺引导。"
+    },
+    {
+      "round": 3,
+      "requirements": {
+        "画幅": "16:9",
+        "片长": "45 秒",
+        "展签代号": "青栎",
+        "场地名": "松桥资料室"
+      },
+      "selected": [
+        {
+          "name": "纪实人物短片",
+          "source": "方向改成纪实访谈",
+          "userMessage": 1
+        },
+        {
+          "name": "混剪与声音设计",
+          "source": "保留环境声和双语字幕",
+          "userMessage": 1
+        }
+      ],
+      "reply": "已收到更新要求。展签代号改为「青栎」。"
+    },
+    {
+      "round": 4,
+      "requirements": {
+        "画幅": "16:9",
+        "片长": "45 秒",
+        "展签代号": "青栎",
+        "场地名": "松桥资料室"
+      },
+      "selected": [
+        {
+          "name": "纪实人物短片",
+          "source": "方向改成纪实访谈",
+          "userMessage": 1
+        },
+        {
+          "name": "混剪与声音设计",
+          "source": "保留环境声和双语字幕",
+          "userMessage": 1
+        }
+      ],
+      "reply": "按这个备选方案，片长从 45 秒变为 30 秒，可用时间减少 15 秒（33%）。画幅从 16:9 变为 9:16。竖屏要重新安排同框人物和字幕换行。\n工作单仍采用 45 秒、16:9。"
+    },
+    {
+      "round": 5,
+      "requirements": {
+        "画幅": "16:9",
+        "片长": "38 秒",
+        "展签代号": "青栎",
+        "场地名": "松桥资料室"
+      },
+      "selected": [
+        {
+          "name": "纪实人物短片",
+          "source": "方向改成纪实访谈",
+          "userMessage": 1
+        },
+        {
+          "name": "混剪与声音设计",
+          "source": "保留环境声和双语字幕",
+          "userMessage": 1
+        }
+      ],
+      "reply": "已更新工作单，片长为38 秒。"
+    },
+    {
+      "round": 6,
+      "requirements": {
+        "画幅": "16:9",
+        "片长": "38 秒",
+        "展签代号": "青栎",
+        "场地名": "松桥资料室"
+      },
+      "selected": [
+        {
+          "name": "纪实人物短片",
+          "source": "方向改成纪实访谈",
+          "userMessage": 1
+        },
+        {
+          "name": "混剪与声音设计",
+          "source": "保留环境声和双语字幕",
+          "userMessage": 1
+        }
+      ],
+      "reply": "画幅为16:9、片长为38 秒、展签代号为青栎。\n本轮工作流为纪实人物短片、混剪与声音设计。"
+    }
+  ],
+  "localBeforeAfter": {
+    "projectsAndJobs": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "browserErrors": [],
+    "posts": [
+      "创建导演会话",
+      "五次文字对话"
+    ]
+  },
+  "extended": {
+    "source": true,
+    "trigger": "借展隐私复核",
+    "manual": true,
+    "olderDetail": "柳纹六号",
+    "turnCount": 24
+  },
+  "customerBriefLocalRoutingOnly": [
+    "工业品牌剧情片",
+    "剧情 TVC 广告片",
+    "电影镜头设计师",
+    "竖屏口播与店铺引导",
+    "电影质感画面",
+    "混剪与声音设计",
+    "角色选角与定妆",
+    "微表情与反应镜"
+  ],
+  "observedCumulativeCreditChange": [
+    {
+      "round": 1,
+      "change": -1
+    },
+    {
+      "round": 2,
+      "change": -2
+    },
+    {
+      "round": 3,
+      "change": -2
+    },
+    {
+      "round": 4,
+      "change": -2
+    },
+    {
+      "round": 5,
+      "change": -2
+    },
+    {
+      "round": 6,
+      "change": -2
+    }
+  ]
+}

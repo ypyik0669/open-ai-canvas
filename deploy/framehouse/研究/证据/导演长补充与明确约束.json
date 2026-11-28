@@ -1,0 +1,20 @@
+{
+  "actualOnDeviceChat": {
+    "inputLength": 2857,
+    "reply": "纸鹤灯",
+    "seconds": 5.43
+  },
+  "deterministicChecks": {
+    "maxAcceptedBriefLength": 120000,
+    "sourceLengthWithStubbedSummaries": 60000,
+    "chunksRead": 28,
+    "lastSourceMarkerRead": true,
+    "runtimeSource": "十五秒",
+    "duration": 15,
+    "count": 3,
+    "latestExactVoiceover": "门口的灯还亮着",
+    "facts": [
+      "日期继续标注待核"
+    ]
+  }
+}

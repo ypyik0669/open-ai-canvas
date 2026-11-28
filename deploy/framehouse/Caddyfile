@@ -14,6 +14,11 @@ http://studio.psycioxyxs.my:48780 {
     route {
         respond @mutationOutside 403
         root * "{$FRAMEHOUSE_CANVAS_DIST}"
+        @version {
+            path /studio-version.json
+            method GET HEAD
+        }
+        file_server @version
         @entryPage {
             path /join /join/ /login /login/ /studio-entry.html
             method GET HEAD

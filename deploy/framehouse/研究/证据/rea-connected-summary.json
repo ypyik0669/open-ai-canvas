@@ -1,0 +1,124 @@
+{
+  "evidence_id": "ev_04ed3cbdece69b733f90e504d1edfc182e0ad406621614a55e7e85398754d799",
+  "evidence_format": 2,
+  "subject": {
+    "identity": {
+      "kind": "file",
+      "sha256": "8bc2ca1da1325b17f8c5b5937656d2e20018468cdd6aa04f2dcff44f3067ec6b",
+      "selection": null,
+      "format": "directory",
+      "architecture": null
+    },
+    "name": "public",
+    "local_path": "research/public"
+  },
+  "provider": {
+    "id": "rea-analysis-view",
+    "name": "REA analysis view projection",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis-view",
+  "operation": "inspect_analysis_view",
+  "parameters": {
+    "parent_evidence_id": "ev_3acb416602b610e5535e0bff21a734ed33cd70fb206f0f5f870330a9e7b2d83c",
+    "view": {
+      "kind": "summary"
+    }
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "kind": "summary",
+    "view": {
+      "kind": "summary"
+    },
+    "parent_evidence_id": "ev_3acb416602b610e5535e0bff21a734ed33cd70fb206f0f5f870330a9e7b2d83c",
+    "parent_operation": "inspect_desktop_application",
+    "parent_digest": "3acb416602b610e5535e0bff21a734ed33cd70fb206f0f5f870330a9e7b2d83c",
+    "view_digest": "72f3808abfdf8c2052488bc585447b717b80668d8d173ef88e844268c19176da",
+    "artifact": {
+      "path": "research/public",
+      "sha256": "8bc2ca1da1325b17f8c5b5937656d2e20018468cdd6aa04f2dcff44f3067ec6b"
+    },
+    "coverage": {
+      "status": "complete-within-view",
+      "examined": 89,
+      "total": 89,
+      "next_offset": null,
+      "exhausted": true
+    },
+    "limitations": [
+      "Runtime candidates and component markers do not establish loaded code, execution, or build correspondence.",
+      "The directory SHA-256 commits only to retained paths, omission kinds, available filesystem metadata and read-range digests, not to every file's contents. Unread bytes are unknown.",
+      "Special-entry payloads are not read. Their paths and kinds are retained; other special-entry metadata is unavailable in this report.",
+      "Child symlinks are not followed. Executable section-embedded PCKs without a trailer and encrypted contents remain unexamined.",
+      "This is a sequence of stable entry observations, not an atomic snapshot of the entire directory.",
+      "Unity reference decoding stops after a witness in each Data/Managed directory; other assemblies' references are unexamined. Header facts remain per-file."
+    ],
+    "unknowns": [
+      "Runtime behavior and unread bytes remain unknown."
+    ],
+    "summary": {
+      "root": {
+        "path": "research/public",
+        "canonical_path": "research/public",
+        "namespace_id": "dsr_58ed552e9c57f705c9abed4c00d82b092e346fd026f13d4112b5b77f29238971",
+        "identity": {
+          "device": "16777231",
+          "inode": "6394818"
+        },
+        "snapshot_sha256": "8bc2ca1da1325b17f8c5b5937656d2e20018468cdd6aa04f2dcff44f3067ec6b",
+        "identity_scope": "examined-metadata-and-read-ranges"
+      },
+      "source_coverage": {
+        "status": "complete-within-scan",
+        "entries_examined": 89,
+        "files_probed": 0,
+        "bytes_read": 0,
+        "symlinks_not_followed": 0,
+        "special_entries_omitted": 0,
+        "limits": {
+          "max_entries": 140,
+          "max_probe_bytes": 16384
+        }
+      },
+      "available_counts": {
+        "files": 89,
+        "omissions": 0,
+        "candidates": 0,
+        "components": 0,
+        "next_probes": 0
+      },
+      "probe_issues": {
+        "file_count": 0,
+        "issue_count": 0,
+        "preview": [],
+        "preview_truncated": false
+      },
+      "candidates": [],
+      "components": [],
+      "next_probe_groups": []
+    }
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Runtime candidates and component markers do not establish loaded code, execution, or build correspondence.",
+    "The directory SHA-256 commits only to retained paths, omission kinds, available filesystem metadata and read-range digests, not to every file's contents. Unread bytes are unknown.",
+    "Special-entry payloads are not read. Their paths and kinds are retained; other special-entry metadata is unavailable in this report.",
+    "Child symlinks are not followed. Executable section-embedded PCKs without a trailer and encrypted contents remain unexamined.",
+    "This is a sequence of stable entry observations, not an atomic snapshot of the entire directory.",
+    "Unity reference decoding stops after a witness in each Data/Managed directory; other assemblies' references are unexamined. Header facts remain per-file."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "research/public"
+    }
+  ],
+  "evidence_links": [
+    "ev_3acb416602b610e5535e0bff21a734ed33cd70fb206f0f5f870330a9e7b2d83c"
+  ]
+}

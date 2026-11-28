@@ -1,0 +1,544 @@
+[
+  {
+    "id": "L1",
+    "observation": "首页的画布、Agent、3D 入口及创作类型",
+    "resource": "home.html",
+    "url": "https://www.liblib.tv/",
+    "decodedSha256": "74417024ed806a083facf7746c46b3423f6f62c351673b8be047a3013ae9548d",
+    "locations": [
+      {
+        "anchor": "LibTV 画布",
+        "startByte": 54813,
+        "endByteExclusive": 54825
+      },
+      {
+        "anchor": "LibTV Agent",
+        "startByte": 57652,
+        "endByteExclusive": 57663
+      },
+      {
+        "anchor": "LibTV 3D-BOX",
+        "startByte": 60323,
+        "endByteExclusive": 60335
+      },
+      {
+        "anchor": "智能剪辑",
+        "startByte": 91337,
+        "endByteExclusive": 91349
+      }
+    ]
+  },
+  {
+    "id": "L2",
+    "observation": "导航把 Agent 指向技能页、3D 指向独立页",
+    "resource": "1svdd8dqpgos4.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/1svdd8dqpgos4.js",
+    "decodedSha256": "f3ea8edeb59a45d86e6e7f3782ed930a762c0f8412ac4fb5fe99e74fa140af62",
+    "locations": [
+      {
+        "anchor": "href:\"/skill\"",
+        "startByte": 75863,
+        "endByteExclusive": 75876
+      },
+      {
+        "anchor": "href:\"/3d-box\"",
+        "startByte": 76005,
+        "endByteExclusive": 76019
+      }
+    ]
+  },
+  {
+    "id": "L3",
+    "observation": "最近项目按空间或项目标识拼接画布位置",
+    "resource": "3iuo6_a-f3xe6.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/3iuo6_a-f3xe6.js",
+    "decodedSha256": "4ca29b16141685e8dfba3f9f23b2adbbc967290f47b15e9288187839eed8d7b5",
+    "locations": [
+      {
+        "anchor": "`/canvas?spaceId=${$.id}`",
+        "startByte": 8297,
+        "endByteExclusive": 8322
+      },
+      {
+        "anchor": "`/canvas?projectId=${$.uuid}`",
+        "startByte": 8323,
+        "endByteExclusive": 8352
+      }
+    ]
+  },
+  {
+    "id": "L4",
+    "observation": "节点枚举与标签包括导演台、摄影棚、镜头拆解和剧本",
+    "resource": "2c6yfz37tmr7x.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/2c6yfz37tmr7x.js",
+    "decodedSha256": "22925fe446eef9d74adc7beaa6b06f7ca311e22ff6649a63f83741aca8576681",
+    "locations": [
+      {
+        "anchor": "DIRECTOR_CONSOLE_3D",
+        "startByte": 1403,
+        "endByteExclusive": 1422
+      },
+      {
+        "anchor": "DIRECTOR_STUDIO",
+        "startByte": 1447,
+        "endByteExclusive": 1462
+      },
+      {
+        "anchor": "SHOT_BREAKDOWN",
+        "startByte": 1483,
+        "endByteExclusive": 1497
+      },
+      {
+        "anchor": "SCREENPLAY",
+        "startByte": 1547,
+        "endByteExclusive": 1557
+      }
+    ]
+  },
+  {
+    "id": "L5",
+    "observation": "四个创作模式映射到三个客户端 Agent 标识",
+    "resource": "21ycs5hgfj9-9.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/21ycs5hgfj9-9.js",
+    "decodedSha256": "e150c61d7dddbf8ccb82d9cfe092f30013ccfb76fcb3b94548a2f34f034c7ada",
+    "locations": [
+      {
+        "anchor": "libtv_agent_copilot",
+        "startByte": 32620,
+        "endByteExclusive": 32639
+      },
+      {
+        "anchor": "libtv_agent_script_copilot",
+        "startByte": 32644,
+        "endByteExclusive": 32670
+      },
+      {
+        "anchor": "libtv_agent_director_copilot",
+        "startByte": 32675,
+        "endByteExclusive": 32703
+      },
+      {
+        "anchor": "script_original:{",
+        "startByte": 32887,
+        "endByteExclusive": 32904
+      },
+      {
+        "anchor": "script_adaptation:{",
+        "startByte": 33128,
+        "endByteExclusive": 33147
+      },
+      {
+        "anchor": "directing:{",
+        "startByte": 33379,
+        "endByteExclusive": 33390
+      }
+    ]
+  },
+  {
+    "id": "L6",
+    "observation": "工具回执及画布创建事件都可产生节点引用",
+    "resource": "21ycs5hgfj9-9.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/21ycs5hgfj9-9.js",
+    "decodedSha256": "e150c61d7dddbf8ccb82d9cfe092f30013ccfb76fcb3b94548a2f34f034c7ada",
+    "locations": [
+      {
+        "anchor": "case\"TOOL_CALL_RESULT\"",
+        "startByte": 48287,
+        "endByteExclusive": 48309
+      },
+      {
+        "anchor": "\"create_generation_task\"!==",
+        "startByte": 48351,
+        "endByteExclusive": 48378
+      },
+      {
+        "anchor": "\"canvas_patch\"===",
+        "startByte": 48577,
+        "endByteExclusive": 48594
+      },
+      {
+        "anchor": "\"create\"!==t.action",
+        "startByte": 48775,
+        "endByteExclusive": 48794
+      },
+      {
+        "anchor": "t.nodeList",
+        "startByte": 48811,
+        "endByteExclusive": 48821
+      },
+      {
+        "anchor": "e?.nodeKey",
+        "startByte": 48872,
+        "endByteExclusive": 48882
+      },
+      {
+        "anchor": "case\"RUN_FINISHED\"",
+        "startByte": 49308,
+        "endByteExclusive": 49326
+      }
+    ]
+  },
+  {
+    "id": "L7",
+    "observation": "输入框支持节点和模型选择，以及技能搜索",
+    "resource": "3-ihlo0_rc9f5.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/3-ihlo0_rc9f5.js",
+    "decodedSha256": "8ff70b20e2dacdf292270d619db5e7906cbb75f13eb0acfa35ef1299070d83b6",
+    "locations": [
+      {
+        "anchor": "atMenuSearchMode:D=\"canvasNodes\"",
+        "startByte": 38024,
+        "endByteExclusive": 38056
+      },
+      {
+        "anchor": "canvas:atMenuNodes",
+        "startByte": 35095,
+        "endByteExclusive": 35113
+      },
+      {
+        "anchor": "canvas:atMenuModels",
+        "startByte": 36172,
+        "endByteExclusive": 36191
+      },
+      {
+        "anchor": "canvas:searchSkill",
+        "startByte": 43454,
+        "endByteExclusive": 43472
+      },
+      {
+        "anchor": "canvas:slashSkillAssistant",
+        "startByte": 69954,
+        "endByteExclusive": 69980
+      }
+    ]
+  },
+  {
+    "id": "L8",
+    "observation": "前端包含审批模式和恢复消息类型",
+    "resource": "3-ihlo0_rc9f5.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/3-ihlo0_rc9f5.js",
+    "decodedSha256": "8ff70b20e2dacdf292270d619db5e7906cbb75f13eb0acfa35ef1299070d83b6",
+    "locations": [
+      {
+        "anchor": "\"ask_for_approval\":\"approve_for_me\"",
+        "startByte": 81423,
+        "endByteExclusive": 81458
+      },
+      {
+        "anchor": "message_feedback",
+        "startByte": 70541,
+        "endByteExclusive": 70557
+      },
+      {
+        "anchor": "resume_generation",
+        "startByte": 70598,
+        "endByteExclusive": 70615
+      }
+    ]
+  },
+  {
+    "id": "L9",
+    "observation": "草稿容量错误和同步队列失败记录",
+    "resource": "1rrwmkzp9yfs8.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/1rrwmkzp9yfs8.js",
+    "decodedSha256": "929bbcda582721818179703701b5a475964b0d3018c712042646bbf23199d99b",
+    "locations": [
+      {
+        "anchor": "本地草稿已满",
+        "startByte": 42358,
+        "endByteExclusive": 42376
+      },
+      {
+        "anchor": "canvas prompt draft backup",
+        "startByte": 42441,
+        "endByteExclusive": 42467
+      },
+      {
+        "anchor": "edgeDeleteIds",
+        "startByte": 82037,
+        "endByteExclusive": 82050
+      },
+      {
+        "anchor": "sync_queue.flush_failed_v2",
+        "startByte": 82130,
+        "endByteExclusive": 82156
+      },
+      {
+        "anchor": "stores/syncQueue.ts",
+        "startByte": 82164,
+        "endByteExclusive": 82183
+      }
+    ]
+  },
+  {
+    "id": "L10",
+    "observation": "项目草稿与版本操作的客户端名称",
+    "resource": "2c6yfz37tmr7x.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/2c6yfz37tmr7x.js",
+    "decodedSha256": "22925fe446eef9d74adc7beaa6b06f7ca311e22ff6649a63f83741aca8576681",
+    "locations": [
+      {
+        "anchor": "canvasProjectDraftUpdate",
+        "startByte": 23517,
+        "endByteExclusive": 23541
+      },
+      {
+        "anchor": "canvasProjectVersionCreate",
+        "startByte": 23966,
+        "endByteExclusive": 23992
+      },
+      {
+        "anchor": "canvasProjectVersionList",
+        "startByte": 24030,
+        "endByteExclusive": 24054
+      },
+      {
+        "anchor": "canvasProjectVersionSnapshot",
+        "startByte": 24090,
+        "endByteExclusive": 24118
+      }
+    ]
+  },
+  {
+    "id": "L11",
+    "observation": "生成任务预算及批量进度有调用包装",
+    "resource": "0_268_rmsyacb.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/0_268_rmsyacb.js",
+    "decodedSha256": "b8cce3ee71499a9478681c6502afd9399508cacfe9627457ea2b837d0cf7dfba",
+    "locations": [
+      {
+        "anchor": ".post(N.U.agentTaskBudget,e)",
+        "startByte": 21341,
+        "endByteExclusive": 21369
+      },
+      {
+        "anchor": ".post(N.U.agentTaskYieldRelease,{taskId:e})",
+        "startByte": 21421,
+        "endByteExclusive": 21464
+      },
+      {
+        "anchor": "taskIds:e",
+        "startByte": 20579,
+        "endByteExclusive": 20588
+      },
+      {
+        "anchor": "checkTaskProgressBatch",
+        "startByte": 21549,
+        "endByteExclusive": 21571
+      }
+    ]
+  },
+  {
+    "id": "L12",
+    "observation": "技能描述、场景、示例画布链接和聊天编辑",
+    "resource": "2lip94emzy23y.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/2lip94emzy23y.js",
+    "decodedSha256": "f933b4140a049735d6988be206e0233bbda75d82e4615754086222b431201b1c",
+    "locations": [
+      {
+        "anchor": "common:skillDescriptionLabel",
+        "startByte": 22277,
+        "endByteExclusive": 22305
+      },
+      {
+        "anchor": "e.useScenario",
+        "startByte": 22028,
+        "endByteExclusive": 22041
+      },
+      {
+        "anchor": "Q.canvasCaseUrl",
+        "startByte": 12710,
+        "endByteExclusive": 12725
+      },
+      {
+        "anchor": "canvas:skillEditInChat",
+        "startByte": 26402,
+        "endByteExclusive": 26424
+      }
+    ]
+  },
+  {
+    "id": "L13",
+    "observation": "演示素材配置提供从视频描述到分镜脚本的示例",
+    "resource": "1wdud17f-loxm.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/1wdud17f-loxm.js",
+    "decodedSha256": "082287aabb3df7ede8be491b6a774e0d2d3653cedf60eb4d953f77d4cf9db69d",
+    "locations": [
+      {
+        "anchor": "videoToScript:{",
+        "startByte": 3598,
+        "endByteExclusive": 3613
+      },
+      {
+        "anchor": "解析视频内容生成分镜脚本。",
+        "startByte": 3626,
+        "endByteExclusive": 3665
+      }
+    ]
+  },
+  {
+    "id": "L14",
+    "observation": "技能可随类别筛选、按标识插入编辑器",
+    "resource": "0qlgby3_-j5u6.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/0qlgby3_-j5u6.js",
+    "decodedSha256": "2c932aae88a1a5849d35eb010df3fba2f622249804a8eed7f2dc68e10ac7693a",
+    "locations": [
+      {
+        "anchor": "categoryId",
+        "startByte": 11082,
+        "endByteExclusive": 11092
+      },
+      {
+        "anchor": "insertSkill",
+        "startByte": 11324,
+        "endByteExclusive": 11335
+      },
+      {
+        "anchor": "useSkillKey",
+        "startByte": 11684,
+        "endByteExclusive": 11695
+      },
+      {
+        "anchor": "useSkillNs",
+        "startByte": 11707,
+        "endByteExclusive": 11717
+      }
+    ]
+  },
+  {
+    "id": "L15",
+    "observation": "摄影棚校验镜头片段并解释场景操作",
+    "resource": "08_qiby0sdm0g.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/08_qiby0sdm0g.js",
+    "decodedSha256": "326fe9b872ab7ed4868dec39cc03ae95a5a6eb80c02503091eef626aab31c774",
+    "locations": [
+      {
+        "anchor": "cameraId:t.z.string()",
+        "startByte": 5635,
+        "endByteExclusive": 5656
+      },
+      {
+        "anchor": "start:b.nonnegative()",
+        "startByte": 5657,
+        "endByteExclusive": 5678
+      },
+      {
+        "anchor": "end:b.nonnegative()",
+        "startByte": 5679,
+        "endByteExclusive": 5698
+      },
+      {
+        "anchor": "timeline.shots.set",
+        "startByte": 6679,
+        "endByteExclusive": 6697
+      },
+      {
+        "anchor": "world.settings.set",
+        "startByte": 6725,
+        "endByteExclusive": 6743
+      },
+      {
+        "anchor": "sceneOperations",
+        "startByte": 10074,
+        "endByteExclusive": 10089
+      }
+    ]
+  },
+  {
+    "id": "L16",
+    "observation": "画布导演预设摄影机参数并读取轨道关键帧",
+    "resource": "3ldupgo_0fwi2.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/3ldupgo_0fwi2.js",
+    "decodedSha256": "eadd8476ac02b7fdc4aebf833436834dc2a7e65e1cce91e84dca0a39312bbd13",
+    "locations": [
+      {
+        "anchor": "directorCameraSideTracking",
+        "startByte": 28990,
+        "endByteExclusive": 29016
+      },
+      {
+        "anchor": "directorCameraOverShoulderL",
+        "startByte": 29778,
+        "endByteExclusive": 29805
+      },
+      {
+        "anchor": "lookAt",
+        "startByte": 28689,
+        "endByteExclusive": 28695
+      },
+      {
+        "anchor": "fov:50",
+        "startByte": 28712,
+        "endByteExclusive": 28718
+      },
+      {
+        "anchor": "keyframes:B(n.keyframes,r)",
+        "startByte": 39982,
+        "endByteExclusive": 40008
+      },
+      {
+        "anchor": "speedCurve:z(n.speedCurve)",
+        "startByte": 39591,
+        "endByteExclusive": 39617
+      }
+    ]
+  },
+  {
+    "id": "L17",
+    "observation": "分镜聊天布局和素材开关",
+    "resource": "071add7zwby7x.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/071add7zwby7x.js",
+    "decodedSha256": "12dcec980acd9f5098ed86661d645f03b670fadf093095848aecb7af19fd7c2f",
+    "locations": [
+      {
+        "anchor": "onStoryboardSideChange",
+        "startByte": 84104,
+        "endByteExclusive": 84126
+      },
+      {
+        "anchor": "storyboardChatLeft",
+        "startByte": 88216,
+        "endByteExclusive": 88234
+      },
+      {
+        "anchor": "storyboardChatRight",
+        "startByte": 88247,
+        "endByteExclusive": 88266
+      },
+      {
+        "anchor": "storyboardShowAssets",
+        "startByte": 88535,
+        "endByteExclusive": 88555
+      }
+    ]
+  },
+  {
+    "id": "L18",
+    "observation": "视频操作栏的缩略图与编码、裁切状态",
+    "resource": "12vjsx0rh9ibv.js",
+    "url": "https://liblibai-web-static.liblib.cloud/liblibtv_online/static/_next/static/chunks/12vjsx0rh9ibv.js",
+    "decodedSha256": "3d5935a2e5600897683b21e465a8c2b735ba52b45151d4044caede2f098a66b5",
+    "locations": [
+      {
+        "anchor": "videoTimelineThumbnailsLoading",
+        "startByte": 23435,
+        "endByteExclusive": 23465
+      },
+      {
+        "anchor": "videoClipBarEncoding",
+        "startByte": 38429,
+        "endByteExclusive": 38449
+      },
+      {
+        "anchor": "isCropExporting",
+        "startByte": 51912,
+        "endByteExclusive": 51927
+      },
+      {
+        "anchor": "onClipClick",
+        "startByte": 51640,
+        "endByteExclusive": 51651
+      }
+    ]
+  }
+]

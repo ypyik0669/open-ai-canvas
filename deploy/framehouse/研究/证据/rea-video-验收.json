@@ -1,0 +1,34 @@
+{
+  "input": "两段 FFmpeg 合成的测试画面，320×180、12 fps，每段 1 秒",
+  "inputSha256": "f4c425e2d5355e2245ec389cebe592798defbebc4ab7085147cdd528c4a410b9",
+  "upstreamCommit": "78160e053d378018e970d802d7bb7fa976c649f3",
+  "runner": "engine.media_tools.analyze",
+  "selectedOptions": [
+    "--no-vlm",
+    "--no-ocr",
+    "--no-asr",
+    "--no-speakers",
+    "--no-stems",
+    "--no-moments"
+  ],
+  "shotTimes": [
+    {
+      "id": "shot_001",
+      "start": 0.0,
+      "end": 1.0,
+      "duration": 1.0
+    },
+    {
+      "id": "shot_002",
+      "start": 1.0,
+      "end": 2.0,
+      "duration": 1.0
+    }
+  ],
+  "outputFiles": {
+    "VIDEO.md": "b0368b0b03f5afe537729914175531d4c37a29f6d35eb1af0fe6a35108b708a4",
+    "report.html": "4964fa4a6b61dfbc328dad1ca9eb23f207de2abf6d02a57068da8d66db33d117",
+    "breakdown.json": "4f1d1df290fced933719cf8d3372951aed67b449830ec47c9f771cd9b555f4bd",
+    "storyboard.jpg": "21c7a9c7289c06a4dd8438a42c02c59d82def00f8645cbe66c38db0afbc0de7c"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "scenario": "修车铺与早报",
+  "produceSeconds": 33.71,
+  "chatSeconds": 0.3,
+  "model": "framehouse-qwen2.5-1.5b",
+  "ratio": "16:9",
+  "duration": 24,
+  "title": "晨光修车铺",
+  "shots": [
+    {
+      "title": "少年拿着断链的邮差车赶送早报",
+      "description": "少年用力握住车架，邮差车链条断开",
+      "camera": "近景 / 固定机位",
+      "duration": 6,
+      "voiceover": "邮差车坏了，我得赶紧送报！",
+      "prompt": "16:9 构图，温馨、励志，6 秒一个连续镜头。人物/道具：C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；地点：S01（晨光修车铺），自然窗光。近景，固定机位。动作：少年用力握住车架，邮差车链条断开。沿用相同服装、位置关系与主光方向，完成动作再停。",
+      "extras": {
+        "scene": "S01 · 晨光修车铺",
+        "scale": "近景",
+        "action": "少年用力握住车架，邮差车链条断开",
+        "dialogue": "邮差车坏了，我得赶紧送报！",
+        "sound": "背景音乐：晨光修车铺",
+        "post": "无；字幕与画面文字在后期排版。",
+        "continuity": "C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；固定地点参考 S01（晨光修车铺），承接主体方向、服装和道具位置。",
+        "zhKeyframe": "16:9 构图，温馨、励志关键帧。C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；场景参考 S01（晨光修车铺），近景、自然窗光。冻结这一瞬间：少年用力握住车架，邮差车链条断开。保持自然材质与主体比例，留出字幕安全区。",
+        "enKeyframe": "16:9 still frame in Warm, inspiring style; C01 middle-aged male, round face, average build, wears glasses, wears a black apron and yellow raincoat, voice is gentle; set reference S01, Morning Auto Repair Shop. Close-up framing, window light. Freeze this moment: The youth tightly held onto the handlebars, the mail carrier's bike chain broke. Natural textures and consistent proportions; leave caption-safe space.",
+        "zhVideo": "16:9 构图，温馨、励志，6 秒一个连续镜头。人物/道具：C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；地点：S01（晨光修车铺），自然窗光。近景，固定机位。动作：少年用力握住车架，邮差车链条断开。沿用相同服装、位置关系与主光方向，完成动作再停。",
+        "enVideo": "16:9, Warm, inspiring style, 6-second continuous shot. C01 middle-aged male, round face, average build, wears glasses, wears a black apron and yellow raincoat, voice is gentle. Set S01, Morning Auto Repair Shop; window light. Close-up, locked-off. The youth tightly held onto the handlebars, the mail carrier's bike chain broke. Keep wardrobe, prop positions, screen direction and light until the action settles.",
+        "negative": "避免人物换脸换装、肢体畸变、背景跳轴、道具漂移、生成乱码与水印。",
+        "speaker": "少年",
+        "emotion": "焦急",
+        "start": 0,
+        "end": 6
+      }
+    },
+    {
+      "title": "师傅放下自己的茶杯",
+      "description": "师傅放下茶杯，拿起工具开始修车",
+      "camera": "近景 / 固定机位",
+      "duration": 6,
+      "voiceover": "小心，链条太紧了，修不好会断的！",
+      "prompt": "16:9 构图，温馨、励志，6 秒一个连续镜头。人物/道具：C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；地点：S01（晨光修车铺），自然窗光。近景，固定机位。动作：师傅放下茶杯，拿起工具开始修车。沿用相同服装、位置关系与主光方向，完成动作再停。",
+      "extras": {
+        "scene": "S01 · 晨光修车铺",
+        "scale": "近景",
+        "action": "师傅放下茶杯，拿起工具开始修车",
+        "dialogue": "小心，链条太紧了，修不好会断的！",
+        "sound": "背景音乐：晨光修车铺",
+        "post": "无；字幕与画面文字在后期排版。",
+        "continuity": "C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；固定地点参考 S01（晨光修车铺），承接主体方向、服装和道具位置。",
+        "zhKeyframe": "16:9 构图，温馨、励志关键帧。C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；场景参考 S01（晨光修车铺），近景、自然窗光。冻结这一瞬间：师傅放下茶杯，拿起工具开始修车。保持自然材质与主体比例，留出字幕安全区。",
+        "enKeyframe": "16:9 still frame in Warm, inspiring style; C01 middle-aged male, round face, average build, wears glasses, wears a black apron and yellow raincoat, voice is gentle; set reference S01, Morning Auto Repair Shop. Close-up framing, window light. Freeze this moment: The master put down his teacup and picked up his tools to start fixing the bike. Natural textures and consistent proportions; leave caption-safe space.",
+        "zhVideo": "16:9 构图，温馨、励志，6 秒一个连续镜头。人物/道具：C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；地点：S01（晨光修车铺），自然窗光。近景，固定机位。动作：师傅放下茶杯，拿起工具开始修车。沿用相同服装、位置关系与主光方向，完成动作再停。",
+        "enVideo": "16:9, Warm, inspiring style, 6-second continuous shot. C01 middle-aged male, round face, average build, wears glasses, wears a black apron and yellow raincoat, voice is gentle. Set S01, Morning Auto Repair Shop; window light. Close-up, locked-off. The master put down his teacup and picked up his tools to start fixing the bike. Keep wardrobe, prop positions, screen direction and light until the action settles.",
+        "negative": "避免人物换脸换装、肢体畸变、背景跳轴、道具漂移、生成乱码与水印。",
+        "speaker": "师傅",
+        "emotion": "专注",
+        "start": 6,
+        "end": 12
+      }
+    },
+    {
+      "title": "修好后两人核对链条张力",
+      "description": "两人核对链条张力，确认修复效果",
+      "camera": "近景 / 固定机位",
+      "duration": 6,
+      "voiceover": "链条张力正常，没问题了！",
+      "prompt": "16:9 构图，温馨、励志，6 秒一个连续镜头。人物/道具：C02｜送报少年，年轻男性，脸型瘦削，身材苗条，留短发，穿着蓝色衬衫和黑色裤子，声音清脆。，蓝色衬衫，黑色裤子，干净整洁，显得年轻有活力。；地点：S02（晨光修车铺），自然窗光。近景，固定机位。动作：两人核对链条张力，确认修复效果。沿用相同服装、位置关系与主光方向，完成动作再停。",
+      "extras": {
+        "scene": "S02 · 晨光修车铺",
+        "scale": "近景",
+        "action": "两人核对链条张力，确认修复效果",
+        "dialogue": "链条张力正常，没问题了！",
+        "sound": "师傅：‘铃铛也干净了，送报路上就不用担心了！’",
+        "post": "师傅放下茶杯，拿起工具开始修车；字幕与画面文字在后期排版。",
+        "continuity": "C02｜送报少年，年轻男性，脸型瘦削，身材苗条，留短发，穿着蓝色衬衫和黑色裤子，声音清脆。，蓝色衬衫，黑色裤子，干净整洁，显得年轻有活力。；固定地点参考 S02（晨光修车铺），承接主体方向、服装和道具位置。",
+        "zhKeyframe": "16:9 构图，温馨、励志关键帧。C02｜送报少年，年轻男性，脸型瘦削，身材苗条，留短发，穿着蓝色衬衫和黑色裤子，声音清脆。，蓝色衬衫，黑色裤子，干净整洁，显得年轻有活力。；场景参考 S02（晨光修车铺），近景、自然窗光。冻结这一瞬间：两人核对链条张力，确认修复效果。保持自然材质与主体比例，留出字幕安全区。",
+        "enKeyframe": "16:9 still frame in Warm, inspiring style; C02 young male, thin face, slim build, short hair, wears a blue shirt and black pants, voice is crisp; set reference S02, Morning Light Auto Repair Shop. Close-up framing, window light. Freeze this moment: Two people checked the chain tension to confirm the repair effect. Natural textures and consistent proportions; leave caption-safe space.",
+        "zhVideo": "16:9 构图，温馨、励志，6 秒一个连续镜头。人物/道具：C02｜送报少年，年轻男性，脸型瘦削，身材苗条，留短发，穿着蓝色衬衫和黑色裤子，声音清脆。，蓝色衬衫，黑色裤子，干净整洁，显得年轻有活力。；地点：S02（晨光修车铺），自然窗光。近景，固定机位。动作：两人核对链条张力，确认修复效果。沿用相同服装、位置关系与主光方向，完成动作再停。",
+        "enVideo": "16:9, Warm, inspiring style, 6-second continuous shot. C02 young male, thin face, slim build, short hair, wears a blue shirt and black pants, voice is crisp. Set S02, Morning Light Auto Repair Shop; window light. Close-up, locked-off. Two people checked the chain tension to confirm the repair effect. Keep wardrobe, prop positions, screen direction and light until the action settles.",
+        "negative": "避免人物换脸换装、肢体畸变、背景跳轴、道具漂移、生成乱码与水印。",
+        "speaker": "师傅",
+        "emotion": "满意",
+        "start": 12,
+        "end": 18
+      }
+    },
+    {
+      "title": "结局给车铃一个干净的声音",
+      "description": "车铃发出清脆的声音，车架修好",
+      "camera": "近景 / 固定机位",
+      "duration": 6,
+      "voiceover": "铃铛也干净了，送报路上就不用担心了！",
+      "prompt": "16:9 构图，温馨、励志，6 秒一个连续镜头。人物/道具：C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；地点：S02（晨光修车铺），自然窗光。近景，固定机位。动作：车铃发出清脆的声音，车架修好。沿用相同服装、位置关系与主光方向，完成动作再停。",
+      "extras": {
+        "scene": "S02 · 晨光修车铺",
+        "scale": "近景",
+        "action": "车铃发出清脆的声音，车架修好",
+        "dialogue": "铃铛也干净了，送报路上就不用担心了！",
+        "sound": "师傅：‘铃铛也干净了，送报路上就不用担心了！’",
+        "post": "师傅放下茶杯，拿起工具开始修车；字幕与画面文字在后期排版。",
+        "continuity": "C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；固定地点参考 S02（晨光修车铺），承接主体方向、服装和道具位置。",
+        "zhKeyframe": "16:9 构图，温馨、励志关键帧。C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；场景参考 S02（晨光修车铺），近景、自然窗光。冻结这一瞬间：车铃发出清脆的声音，车架修好。保持自然材质与主体比例，留出字幕安全区。",
+        "enKeyframe": "16:9 still frame in Warm, inspiring style; C01 middle-aged male, round face, average build, wears glasses, wears a black apron and yellow raincoat, voice is gentle; set reference S02, Morning Light Auto Repair Shop. Close-up framing, window light. Freeze this moment: The car bell sounded clear, the frame repaired. Natural textures and consistent proportions; leave caption-safe space.",
+        "zhVideo": "16:9 构图，温馨、励志，6 秒一个连续镜头。人物/道具：C01｜修车师傅，中年男性，脸型略圆，中等身材，戴眼镜，黑色围裙，黄色雨衣，声音温和。，蓝色围裙，黄色雨衣，黑色围裙和黄色雨衣搭配，显得整洁。；地点：S02（晨光修车铺），自然窗光。近景，固定机位。动作：车铃发出清脆的声音，车架修好。沿用相同服装、位置关系与主光方向，完成动作再停。",
+        "enVideo": "16:9, Warm, inspiring style, 6-second continuous shot. C01 middle-aged male, round face, average build, wears glasses, wears a black apron and yellow raincoat, voice is gentle. Set S02, Morning Light Auto Repair Shop; window light. Close-up, locked-off. The car bell sounded clear, the frame repaired. Keep wardrobe, prop positions, screen direction and light until the action settles.",
+        "negative": "避免人物换脸换装、肢体畸变、背景跳轴、道具漂移、生成乱码与水印。",
+        "speaker": "师傅",
+        "emotion": "满意",
+        "start": 18,
+        "end": 24
+      }
+    }
+  ],
+  "chapters": [
+    "片名、核心表达与故事梗概",
+    "人物、场景与连续性设定",
+    "完整剧本",
+    "逐镜分镜与时间码",
+    "逐镜双语关键帧与视频提示词",
+    "配音、字幕、声轨与制作流程",
+    "待确认的事实、服务条件与素材",
+    "导演审片检查"
+  ],
+  "facts": [
+    "不要虚构维修品牌认证"
+  ],
+  "turns": [
+    {
+      "role": "user",
+      "content": "请把车铃这个道具改叫「风铃扣」。少年穿黄色雨衣。"
+    },
+    {
+      "role": "assistant",
+      "content": "收到：沿用黄色雨衣，道具叫「风铃扣」。"
+    },
+    {
+      "role": "user",
+      "content": "刚才定的道具叫什么？请只回复名字。"
+    },
+    {
+      "reply": "风铃扣",
+      "provider": "ondevice",
+      "model": "framehouse-qwen2.5-1.5b"
+    }
+  ]
+}
